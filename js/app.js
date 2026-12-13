@@ -600,3 +600,6 @@ async function iniciar() {
 }
 
 export const listo = iniciar();
+
+// Guarda la app en el PC para que abra sin internet (sw.js).
+navigator.serviceWorker?.register('./sw.js').catch(() => {});

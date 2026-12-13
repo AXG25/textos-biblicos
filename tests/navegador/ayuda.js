@@ -25,6 +25,8 @@ export async function arrancar() {
       });
       return p;
     },
+    /** Apaga solo el servidor, como si el PC se quedara sin internet. */
+    apagarServidor: () => servidor.cerrar(),
     async cerrar() { await navegador.close(); await servidor.cerrar(); },
   };
 }

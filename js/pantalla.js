@@ -59,3 +59,6 @@ document.addEventListener('visibilitychange', noDormir);
 noDormir();
 
 saludar(true);
+
+// Sin internet también abre (sw.js; normalmente ya lo registró la ventana de control).
+navigator.serviceWorker?.register('./sw.js').catch(() => {});

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Ícono de la app (lo fotografía herramientas/hacer-iconos.mjs).
+       ?t=tamaño en px; ?m=1 versión "maskable": a sangre, con el dibujo dentro del círculo seguro. -->
+  <link rel="stylesheet" href="../css/fuentes.css">
+  <style>
+    html, body { margin: 0; background: transparent; }
+    .icono {
+      position: relative; width: var(--t); height: var(--t);
+      display: grid; place-items: center; overflow: hidden;
+      background: #121314; border-radius: 22%;
+    }
+    .letra { font: 700 calc(var(--t) * .66) / 1 "Courier Prime"; color: #F6F7F4; transform: translateY(4%); }
+    .punto {
+      position: absolute; left: 74%; top: 16%;
+      width: 13%; height: 13%; border-radius: 50%; background: #D2342C;
+    }
+    .maskable { border-radius: 0; }
+    .maskable .letra { font-size: calc(var(--t) * .5); }
+    .maskable .punto { left: 63%; top: 26%; width: 10%; height: 10%; }
+  </style>
+</head>
+<body>
+  <div class="icono"><span class="letra">T</span><span class="punto"></span></div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const icono = document.querySelector('.icono');
+    icono.style.setProperty('--t', `${q.get('t') ?? 512}px`);
+    icono.classList.toggle('maskable', q.get('m') === '1');
+  </script>
+</body>
+</html>
