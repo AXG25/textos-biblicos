@@ -1,0 +1,30 @@
+/* Fuentes autoalojadas (licencia SIL OFL 1.1, ver fonts/OFL.txt). Solo el subconjunto
+   latino: cubre todo el texto de la Biblia en español y de la interfaz. */
+@font-face {
+  font-family: 'Alegreya';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url(../fonts/Alegreya.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(../fonts/AlegreyaSans-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(../fonts/AlegreyaSans-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(../fonts/AlegreyaSans-700.woff2) format('woff2');
+}
