@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Textos bíblicos</title>
+  <meta name="description" content="Prepara listas de textos bíblicos y muéstralos en la pantalla del salón.">
+  <link rel="stylesheet" href="./css/fuentes.css">
+  <link rel="stylesheet" href="./css/pantalla.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body data-vista="cargando">
+  <!-- Íconos de la interfaz (trazo de 1.75, esquinas redondas). -->
+  <svg width="0" height="0" hidden aria-hidden="true">
+    <symbol id="i-mas" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></symbol>
+    <symbol id="i-asa" viewBox="0 0 16 16"><g fill="currentColor" stroke="none"><circle cx="6" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="6" cy="8" r="1.1"/><circle cx="10" cy="8" r="1.1"/><circle cx="6" cy="12" r="1.1"/><circle cx="10" cy="12" r="1.1"/></g></symbol>
+    <symbol id="i-hecho" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5"/><path d="M10.5 3.5v-.25A1.25 1.25 0 0 0 9.25 2h-5A1.25 1.25 0 0 0 3 3.25v5A1.25 1.25 0 0 0 4.25 9.5h.25"/></symbol>
+    <symbol id="i-quitar" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol>
+    <symbol id="i-derecha" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></symbol>
+    <symbol id="i-izquierda" viewBox="0 0 16 16"><path d="M13 8H3.5M7.5 4l-4 4 4 4"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.75v3.75"/><g fill="currentColor" stroke="none"><circle cx="8" cy="11" r=".9"/></g></symbol>
+    <symbol id="i-libro" viewBox="0 0 16 16"><path d="M8 4.25C6.75 3.25 4.75 3 2.5 3.25v9c2.25-.25 4.25 0 5.5 1 1.25-1 3.25-1.25 5.5-1v-9c-2.25-.25-4.25 0-5.5 1zM8 4.25v9"/></symbol>
+    <symbol id="i-bajar" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.25L8 10.75l3.5-3.5M3 13.5h10"/></symbol>
+    <symbol id="i-archivo" viewBox="0 0 16 16"><path d="M9 2.25H4.75A1.25 1.25 0 0 0 3.5 3.5v9a1.25 1.25 0 0 0 1.25 1.25h6.5a1.25 1.25 0 0 0 1.25-1.25V5.75zM9 2.25v3.5h3.5"/></symbol>
+    <symbol id="i-pantalla" viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="8" rx="1.25"/><path d="M5.5 13.5h5M8 10.75v2.75"/></symbol>
+  </svg>
+
+  <nav class="riel" aria-label="Listas">
+    <div class="marca">
+      <span class="marca-nombre">Textos bíblicos</span>
+      <small>Pantalla del salón</small>
+    </div>
+    <h2 class="rotulo rotulo-riel">Listas</h2>
+    <ul id="listas" class="pestanas"></ul>
+    <button id="nueva-lista" class="nueva" type="button"><svg class="ico"><use href="#i-mas"/></svg>Nueva lista</button>
+    <div class="riel-pie">
+      <p id="estado-biblia" class="estado-biblia"></p>
+      <button id="cambiar-archivo" class="enlace-riel" type="button">Cambiar archivo</button>
+      <p id="aviso-riel" class="aviso-importar" role="alert"></p>
+    </div>
+  </nav>
+
+  <input type="file" id="archivo-biblia" accept=".epub,application/epub+zip" hidden>
+
+  <main id="bienvenida" class="bienvenida" hidden>
+    <div class="bienvenida-hoja">
+      <h1>Primero, carga la Biblia en este PC</h1>
+      <p class="entrada">La app muestra los textos de la <i>Traducción del Nuevo Mundo</i> (revisión del 2019).
+        Usa el archivo de la Biblia que tú descargas de jw.org. Se guarda solo en este PC; no se sube a ningún sitio.</p>
+      <ol class="pasos">
+        <li>
+          <span class="numero" aria-hidden="true">1</span>
+          <div>
+            <h2>Descarga la Biblia</h2>
+            <p>En la página de la Biblia de jw.org, pulsa «Descargar» y elige el formato <b>EPUB</b>.</p>
+            <a class="boton" href="https://www.jw.org/es/biblioteca/biblia/nwt/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-bajar"/></svg>Descargar la Biblia de jw.org</a>
+          </div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">2</span>
+          <div>
+            <h2>Ábrela aquí</h2>
+            <p>Busca el archivo <code>nwt_S.epub</code>, normalmente en la carpeta Descargas.</p>
+            <button id="abrir-archivo" class="boton boton-tinta" type="button"><svg class="ico"><use href="#i-archivo"/></svg>Abrir el archivo de la Biblia</button>
+            <p class="soltar">También puedes arrastrarlo y soltarlo en esta hoja.</p>
+          </div>
+        </li>
+      </ol>
+      <div id="importando" class="importando" hidden>
+        <p>Leyendo la Biblia…</p>
+        <progress id="progreso" max="1" value="0"></progress>
+      </div>
+      <p id="aviso-bienvenida" class="aviso-importar" role="alert"></p>
+    </div>
+  </main>
+
+  <main id="hoja" class="hoja" hidden>
+    <header class="cabeza">
+      <div class="cabeza-titulo">
+        <input id="titulo-lista" class="titulo" aria-label="Nombre de la lista" maxlength="80" autocomplete="off" spellcheck="false">
+        <p id="resumen-lista" class="resumen"></p>
+      </div>
+      <div id="acciones-lista" class="cabeza-acciones"></div>
+    </header>
+
+    <div class="agregar">
+      <div id="caja-campo" class="campo">
+        <input id="campo-cita" placeholder="Escribe una cita… ej. Ro 12:2" autocomplete="off" spellcheck="false" aria-describedby="vista-previa">
+        <span class="campo-ayuda" aria-hidden="true">Enter agrega · Ctrl+Enter muestra ya</span>
+      </div>
+      <button id="abrir-elegir" class="boton" type="button" aria-expanded="false" aria-controls="elegir"><svg class="ico"><use href="#i-libro"/></svg>Elegir libro…</button>
+    </div>
+    <p id="vista-previa" class="vista-previa" aria-live="polite"></p>
+    <section id="elegir" class="elegir" hidden aria-label="Elegir libro, capítulo y versículos"></section>
+
+    <div class="columnas" aria-hidden="true"><span></span><span>#</span><span>Cita</span><span>Texto</span><span>Estado</span><span></span></div>
+    <ol id="textos" class="filas" aria-label="Textos de la lista"></ol>
+    <p id="lista-vacia" class="vacia" hidden>Esta lista está vacía. Escribe una cita en el campo de arriba, por ejemplo <b>Ro 12:2</b>, y pulsa Enter. También puedes usar «Elegir libro…».</p>
+  </main>
+
+  <aside id="mando" class="mando" aria-label="Pantalla del salón" hidden>
+    <h2 class="rotulo rotulo-fila"><span>Pantalla del salón</span><span id="marca-en-pantalla" class="marca-en-pantalla" hidden>En pantalla</span></h2>
+    <div id="tv" class="tv" data-estado="cerrada">
+      <div id="espejo" class="espejo" aria-hidden="true"></div>
+      <div id="tv-cerrada" class="tv-cerrada">
+        <p id="tv-mensaje">La pantalla del salón no está abierta.</p>
+        <button id="abrir-pantalla" class="boton" type="button"><svg class="ico"><use href="#i-pantalla"/></svg>Abrir pantalla del salón</button>
+      </div>
+    </div>
+    <p id="tv-ayuda" class="tv-ayuda" hidden></p>
+
+    <h2 class="rotulo">En espera</h2>
+    <div id="en-espera" class="en-espera vacio"><p>Agrega textos a la lista.</p></div>
+
+    <div class="mandos">
+      <button id="anterior" class="boton" type="button"><svg class="ico"><use href="#i-izquierda"/></svg>Anterior</button>
+      <button id="siguiente" class="boton boton-tinta boton-grande" type="button">Mostrar siguiente<svg class="ico"><use href="#i-derecha"/></svg></button>
+    </div>
+    <button id="negro" class="boton" type="button" aria-pressed="false">Pantalla en negro <kbd>B</kbd></button>
+    <p class="ayuda-negro">Para un video de JW Library: pon la pantalla en negro y reprodúcelo; para volver, pulsa cualquier texto.</p>
+    <p class="teclas"><kbd>→</kbd> <kbd>Av Pág</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>B</kbd> negro · <kbd>/</kbd> escribir cita</p>
+    <p id="conexion" class="conexion" data-estado="cerrada"><i aria-hidden="true"></i><span id="conexion-texto">Ventana del salón cerrada</span></p>
+  </aside>
+</body>
+</html>

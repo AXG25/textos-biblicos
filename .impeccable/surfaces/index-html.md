@@ -15,22 +15,22 @@ related_targets: ["pantalla.html"]
 
 ## Direction contract
 
-THESIS: La ventana de control es el salón de noche: arriba manda una copia fiel de la TV, así el hermano siempre sabe qué ve el auditorio. Rechaza el programa de proyección gris de tres paneles con miniaturas.
+THESIS: La ventana de control es el libreto del apuntador: la lista de textos se lee de arriba abajo como un guion numerado, con la TV y el mando a la derecha, así el hermano sabe en qué punto va y qué ve el auditorio. Rechaza el programa de proyección gris de tres paneles con miniaturas.
 
-OWN-WORLD: Fondo tinta nocturna (#0A0D12), paneles apenas más claros, filetes finos azul pizarra; texto blanco cálido. Citas y títulos en Alegreya, interfaz en Alegreya Sans. Un solo color de acción, oro de lámpara, para "Mostrar siguiente" y el estado "Siguiente"; rojo reservado solo para lo que está EN PANTALLA. La TV: negro puro, Alegreya centrada en blanco cálido, cita en versalitas espaciadas.
-- Raise (tablero de salidas): las tarjetas nunca se reordenan al cambiar de estado; el estado se reestiliza en su sitio.
-- Raise (mapa de orientación): el rojo nunca aparece fuera de "en pantalla".
-- Raise (feed vertical): el siguiente texto ya está compuesto y paginado antes de pulsar, el cambio es instantáneo.
-- Raise (pase de abordar): un texto agregado en vivo conserva su marca "En vivo" hasta que se muestra.
+OWN-WORLD: Papel claro (#F6F7F4) con riel oscuro (#121314) de pestañas de color, como los separadores de una carpeta; columna derecha gris piedra (#ECEEEA); filetes grises finos. Interfaz en Atkinson Hyperlegible; citas en Courier Prime, mecanografiadas como en un libreto. "En pantalla" en rojo (#D2342C): número relleno, marca lateral y el marco rojo de la copia de la TV. "En espera" (el siguiente) en amarillo resaltador (#FFD60A). "Mostrado" se atenúa. Un texto agregado en vivo lleva la marca negra "Nuevo". Botón principal "Mostrar siguiente →" en tinta (#22262B). Errores de cita en rojo ladrillo (#B3261E) junto al campo. La TV: negro puro, Literata alineada a la izquierda en blanco (#F4F4F0), número de versículo pequeño gris, cita en cursiva abajo a la derecha (#BDBDB6).
+- Raise (tablero de salidas): las filas nunca se reordenan al cambiar de estado; el estado se reestiliza en su sitio.
+- Raise (feed vertical): el siguiente texto ya está compuesto y paginado antes de pulsar; el cambio es instantáneo.
+- Raise (pase de abordar): un texto agregado en vivo conserva su marca "Nuevo / Agregado en vivo" hasta que se muestra.
+- Raise (corrector): el error de una cita se ve en el campo mismo, antes de que llegue a la lista.
 - Kept (app de consumo cálida): etiquetas en español sencillo y botones grandes.
 
-STORY: Abre su lista, ve la TV y el siguiente texto; pulsa → y el siguiente sale en la TV; escribe "Ro 12:2" en vivo y sale con Ctrl+Enter; pone la TV en negro para un video de JW Library y vuelve con un clic.
+STORY: Abre su lista, ve la TV y el texto en espera; pulsa → y el siguiente sale en la TV; escribe "Ro 12:2" en vivo y sale con Ctrl+Enter; pone la TV en negro para un video de JW Library y vuelve con un clic.
 
-FIRST VIEWPORT: Riel izquierdo de listas (~250 px). Arriba a la derecha, el escenario: copia 16:9 de la TV (dos tercios del ancho) con la etiqueta roja "En pantalla", y a su lado la tarjeta "Siguiente", el botón oro "Mostrar siguiente →" y Anterior / Negro. Debajo, el título de la lista con el campo "Escribe una cita…" y la cuadrícula de textos con sus estados.
+FIRST VIEWPORT: Riel izquierdo oscuro (~264 px) con las listas como pestañas de color y, abajo, la Biblia cargada. Centro claro: nombre de la lista y su resumen, el campo mecanografiado "Escribe una cita… ej. Ro 12:2" con "Enter agrega · Ctrl+Enter muestra ya" y "Elegir libro…", y la tabla # · Cita · Texto · Estado. Derecha (~440 px): "Pantalla del salón" con la copia 16:9 de la TV enmarcada en rojo, la tarjeta "En espera", "← Anterior" / "Mostrar siguiente →", "Pantalla en negro", la chuleta de teclas y, abajo, el estado de la ventana del salón.
 
-FORM: Candidato propio n.º 1 de la lista ordenada ("texto del año en el salón"), elegido como IMPECCABLE'S PICK; seed:81d8bd432097ac89.
+FORM: Candidato propio "libreto del apuntador", elegido por el usuario el 2026-12-13 al ver las tres maquetas (cambió de "texto del año" a "libreto").
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
 ## Decisiones abiertas
-- Fuentes autoalojadas (sin internet): Alegreya y Alegreya Sans (licencia OFL).
+- Fuentes autoalojadas (sin internet): Literata, Atkinson Hyperlegible y Courier Prime (licencia OFL).

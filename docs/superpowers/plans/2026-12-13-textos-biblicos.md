@@ -8,7 +8,7 @@
 
 **Tech Stack:** HTML, CSS, JavaScript (ES2022, módulos), IndexedDB, BroadcastChannel, Service Worker, `DecompressionStream('deflate-raw')`; Node 22 (`node --test`) para pruebas de lógica; Playwright (ya instalado en la máquina, `require('playwright')`) para pruebas en navegador.
 
-**Spec:** `docs/superpowers/specs/2026-12-13-textos-biblicos-design.md`, más `PRODUCT.md` y el contrato visual en `.impeccable/surfaces/index-html.md` (estilo B "Texto del año").
+**Spec:** `docs/superpowers/specs/2026-12-13-textos-biblicos-design.md`, más `PRODUCT.md` y el contrato visual en `.impeccable/surfaces/index-html.md` (estilo A "Libreto", elegido por el usuario durante la tarea 6; antes era B "Texto del año").
 
 ## Global Constraints
 
@@ -16,7 +16,8 @@
 - Sin dependencias de npm en la app ni en el servidor; sin paso de compilación. `package.json` solo tiene scripts.
 - Todo el texto de la interfaz en español sencillo. Comentarios del código en español (estilo de los otros repos del usuario).
 - Navegadores objetivo: Chrome y Edge actuales en Windows.
-- Colores del contrato: fondo `#0A0D12`, paneles `#0F141C` / `#121822`, filetes `#1B212B` / `#2A3340`, texto `#E9E5DC`, oro de acción `#D9B25F` (solo "Mostrar siguiente" y estado "Siguiente"), rojo `#E25B4F` **solo** para "En pantalla". Pantalla del salón: fondo `#000`, texto `#F4EFE6`, cita `#BDB5A6`.
+- **Cambio de estilo (decisión del usuario, 2026-12-13, durante la tarea 6):** rige el estilo A "Libreto" de `.impeccable/surfaces/index-html.md`. Colores: papel `#F6F7F4`, tinta `#22262B`, riel `#121314`, columna derecha `#ECEEEA`, rojo "En pantalla" `#D2342C`, amarillo "En espera" `#FFD60A`, error `#B3261E`; TV negra con texto `#F4F4F0` y cita `#BDBDB6`. Fuentes: Literata (TV), Atkinson Hyperlegible (interfaz), Courier Prime (citas). Donde las tareas de abajo dicen Alegreya, oro, tarjetas en cuadrícula o ámbar, léase el equivalente del libreto (filas de tabla, botón tinta, error ladrillo).
+- (Estilo B, ya no vigente) Colores del contrato: fondo `#0A0D12`, paneles `#0F141C` / `#121822`, filetes `#1B212B` / `#2A3340`, texto `#E9E5DC`, oro de acción `#D9B25F` (solo "Mostrar siguiente" y estado "Siguiente"), rojo `#E25B4F` **solo** para "En pantalla". Pantalla del salón: fondo `#000`, texto `#F4EFE6`, cita `#BDB5A6`.
 - Fuentes autoalojadas en `fonts/` (woff2, licencia OFL incluida): Alegreya 400/500 (citas, títulos, texto proyectado) y Alegreya Sans 400/500/700 (interfaz).
 - La Biblia esperada: 66 libros, 1189 capítulos, archivo `nwt_S.epub` de jw.org.
 - Mensaje para un archivo que no sirve, literal: `Este archivo no parece ser la Biblia «Traducción del Nuevo Mundo (revisión del 2019)». Descárgala de jw.org en formato EPUB.`

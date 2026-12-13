@@ -120,7 +120,7 @@ Estructura del EPUB que se usa (comprobada en `nwt_S.epub` de diciembre de 2025)
 - Opción 1 (EPUB cargado en cada PC).
 - Blanco sobre negro, tipografía bonita.
 - Usar las skills de diseño y de experiencia de usuario para la interfaz.
-- Estilo visual B "Texto del año" (ventana oscura con copia grande de la TV; letra Alegreya).
+- Estilo visual A "Libreto" (el usuario lo eligió al final, en lugar de B "Texto del año"): hoja clara con la lista como guion numerado, riel oscuro de pestañas de color, la TV y el mando a la derecha; en la TV, Literata alineada a la izquierda y la cita en cursiva abajo a la derecha.
 - Publicar con GitHub Pages, no en el VPS; repo público.
 
 ## Lo que queda al constructor
