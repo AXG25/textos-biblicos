@@ -1,0 +1,9 @@
+{
+  "name": "textos-biblicos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "test:navegador": "node --test --test-concurrency=1 \"tests/navegador/*.test.js\""
+  }
+}
