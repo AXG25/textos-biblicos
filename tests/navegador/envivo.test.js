@@ -100,13 +100,23 @@ test('Sal 119 se pagina: muchas pantallas, nada desbordado', async () => {
 });
 
 test('B pone negro y vuelve', async () => {
+  await tecla('ArrowLeft');   // última pantalla de Sal 119; en espera queda Apocalipsis
+  await esperarCita(/^Salmo 119 · (\d+)\/\1$/);
   await tecla('b');
   await salon.waitForFunction(() => !document.querySelector('.diapo'));
   assert.equal(await control.getAttribute('#negro', 'aria-pressed'), 'true');
   assert.equal(await control.$('#espejo .diapo'), null);
+  // Se ve de un vistazo que la TV está en negro y qué saldrá con →.
+  assert.equal(await control.isVisible('#marca-en-pantalla'), true);
+  assert.equal(await control.textContent('#marca-en-pantalla'), 'En negro');
+  const marcas = await control.$$eval('#textos .fila', (f) => f.map((x) => x.dataset.estado));
+  assert.deepEqual(marcas, ['mostrado', 'mostrado', 'mostrado', 'en-espera']);
   await tecla('b');
-  await esperarCita(/^Apocalipsis 21:3, 4$/);
+  await esperarCita(/^Salmo 119 · (\d+)\/\1$/);
   assert.equal(await control.getAttribute('#negro', 'aria-pressed'), 'false');
+  assert.equal(await control.textContent('#marca-en-pantalla'), 'En pantalla');
+  await tecla('ArrowRight');
+  await esperarCita(/^Apocalipsis 21:3, 4$/);
 });
 
 test('con el foco en el campo, → no pasa de texto', async () => {
@@ -152,4 +162,16 @@ test('si se cierra la ventana del salón avisa, y al reabrir muestra lo mismo', 
   assert.match(await control.textContent('#tv-ayuda'), /F11|doble clic/);
   await esperarCita(/^Apocalipsis 21:3, 4$/);
   assert.equal(await salon.evaluate(() => getComputedStyle(document.querySelector('.diapo')).getPropertyValue('--px')), '46px');
+});
+
+test('al cambiar de lista, lo siguiente sale de la lista abierta', async () => {
+  await control.click('#nueva-lista');
+  await control.waitForFunction(() => document.querySelectorAll('#textos .fila').length === 0);
+  assert.match(await control.textContent('#en-espera'), /Agrega textos a la lista/);
+  assert.equal(await control.isDisabled('#siguiente'), true);
+  await control.fill('#campo-cita', 'Jn 8:12');
+  await control.press('#campo-cita', 'Enter');
+  await control.waitForFunction(() => /Juan 8:12/.test(document.getElementById('en-espera').textContent));
+  await tecla('ArrowRight');
+  await esperarCita(/^Juan 8:12$/);
 });

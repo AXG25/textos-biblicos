@@ -28,7 +28,7 @@ STORY: Abre su lista, ve la TV y el texto en espera; pulsa → y el siguiente sa
 
 FIRST VIEWPORT: Riel izquierdo oscuro (~264 px) con las listas como pestañas de color y, abajo, la Biblia cargada. Centro claro: nombre de la lista y su resumen, el campo mecanografiado "Escribe una cita… ej. Ro 12:2" con "Enter agrega · Ctrl+Enter muestra ya" y "Elegir libro…", y la tabla # · Cita · Texto · Estado. Derecha (~440 px): "Pantalla del salón" con la copia 16:9 de la TV enmarcada en rojo, la tarjeta "En espera", "← Anterior" / "Mostrar siguiente →", "Pantalla en negro", la chuleta de teclas y, abajo, el estado de la ventana del salón.
 
-FORM: Candidato propio "libreto del apuntador", elegido por el usuario el 2026-12-13 al ver las tres maquetas (cambió de "texto del año" a "libreto").
+FORM: Candidato propio "libreto del apuntador", elegido por el usuario el 2026-12-13 al ver las tres maquetas (cambió de "texto del año" a "libreto"). seed: ninguna — no se tiró semilla de concepto; las tres maquetas (texto del año, libreto, lo de siempre) se hicieron a mano y la forma la eligió el usuario. Adaptación registrada: el "Ordenar" de la maqueta se hizo asa de arrastre + Alt+↑/↓ por fila, y "Borrar lista" pasó a botón de texto con confirmación en línea.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 

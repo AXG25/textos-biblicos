@@ -242,7 +242,7 @@ body.soltando .bienvenida-hoja { outline: 2px dashed var(--tinta); outline-offse
 /* Tabla de textos */
 .columnas, .fila {
   display: grid;
-  grid-template-columns: 22px 32px minmax(130px, 200px) minmax(0, 1fr) 118px 70px;
+  grid-template-columns: 22px 32px minmax(130px, 200px) minmax(0, 1fr) 150px 70px;
   align-items: center; gap: 0 12px;
 }
 .columnas > :nth-child(5) { text-align: right; }
@@ -266,7 +266,7 @@ body.soltando .bienvenida-hoja { outline: 2px dashed var(--tinta); outline-offse
 .fila .estado {
   display: flex; align-items: center; justify-content: flex-end; gap: 4px;
   font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: right;
-  color: var(--gris-2);
+  white-space: nowrap; color: var(--gris-2);
 }
 .fila .estado .ico { width: 13px; height: 13px; }
 .acciones { display: flex; justify-content: flex-end; gap: 2px; opacity: 0; transition: opacity .12s ease-out; }
@@ -314,6 +314,7 @@ body.soltando .bienvenida-hoja { outline: 2px dashed var(--tinta); outline-offse
 .rotulo-fila { display: flex; justify-content: space-between; align-items: center; }
 .marca-en-pantalla { display: inline-flex; align-items: center; gap: 6px; color: var(--rojo); }
 .marca-en-pantalla::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.marca-en-pantalla.en-negro { color: var(--tinta); }
 
 .tv { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; background: #000; box-shadow: 0 0 0 1px var(--borde); }
 .tv[data-estado="en-pantalla"] { box-shadow: 0 0 0 4px var(--rojo); }
@@ -326,6 +327,7 @@ body.soltando .bienvenida-hoja { outline: 2px dashed var(--tinta); outline-offse
   background: rgb(0 0 0 / .82);   /* deja ver debajo lo que saldrá al abrirla */
 }
 .tv:not([data-estado="cerrada"]) .tv-cerrada { display: none; }
+.tv[data-estado="cerrada"] .espejo { filter: blur(2px); opacity: .45; }   /* lo que saldrá, sin tapar el aviso */
 .tv-ayuda { font-size: 13px; color: var(--gris); line-height: 1.45; }
 
 .en-espera {
@@ -349,7 +351,7 @@ body.soltando .bienvenida-hoja { outline: 2px dashed var(--tinta); outline-offse
 @media (max-width: 1180px) {
   body { grid-template-columns: 220px minmax(0, 1fr) 320px; }
   .hoja { padding-inline: 24px; }
-  .columnas, .fila { grid-template-columns: 22px 32px minmax(120px, 180px) minmax(0, 1fr) 110px 72px; gap: 0 10px; }
+  .columnas, .fila { grid-template-columns: 22px 32px minmax(120px, 180px) minmax(0, 1fr) 142px 72px; gap: 0 10px; }
   .campo-ayuda { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

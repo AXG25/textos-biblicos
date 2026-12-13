@@ -91,7 +91,7 @@ function pintarHoja() {
 export function estadoDe(item) {
   const e = enVivo?.estado();
   if (e && item.id === e.itemId && !e.negro) return 'en-pantalla';
-  if (e && item.id === e.proximo?.itemId && item.id !== e.itemId) return 'en-espera';
+  if (e && item.id === e.proximo?.itemId) return 'en-espera';   // lo que saldrá con →
   return item.mostrado ? 'mostrado' : item.enVivo ? 'en-vivo' : '';
 }
 
@@ -506,7 +506,10 @@ function pintarMando() {
   const tv = $('tv');
   tv.dataset.estado = !e.conectada ? 'cerrada' : e.mensaje.tipo === 'mostrar' ? 'en-pantalla' : 'negro';
   tv.style.aspectRatio = `${e.tam.ancho} / ${e.tam.alto}`;
-  $('marca-en-pantalla').hidden = tv.dataset.estado !== 'en-pantalla';
+  const marca = $('marca-en-pantalla');
+  marca.hidden = !e.conectada || (!e.negro && e.mensaje.tipo !== 'mostrar');
+  marca.textContent = e.negro ? 'En negro' : 'En pantalla';
+  marca.classList.toggle('en-negro', e.negro);
   pintarEspejo(e);
   $('tv-ayuda').textContent = ayudaPantalla;
   $('tv-ayuda').hidden = !ayudaPantalla || (e.conectada && e.completa);

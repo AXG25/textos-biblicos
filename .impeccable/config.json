@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/app.css"
+        ],
+        "createdAt": "2026-12-13T22:36:55.840Z",
+        "reason": "Barra amarilla de 'En espera' y marcas laterales: están en la maqueta Libreto que eligió el usuario (contrato index-html.md)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T22:36:55.848Z",
+        "reason": "La misma tarjeta 'En espera' de la maqueta Libreto elegida por el usuario"
+      }
+    ]
+  }
+}
