@@ -37,6 +37,7 @@ body.salon > .lienzo { width: 100vw; height: 100vh; }
    (nunca se corta por encima) y el medidor lo detecta. */
 .texto {
   margin: auto 0 0;
+  font-optical-sizing: none;   /* el mismo corte de Literata a cualquier tamaño: sin trazos finos de titular */
   font-family: 'Literata', Georgia, serif;
   font-weight: 400;
   line-height: 1.42;
@@ -59,6 +60,7 @@ body.salon > .lienzo { width: 100vw; height: 100vh; }
   margin: calc(var(--px) * 0.8) 0 auto;
   max-width: 100%;
   font-family: 'Literata', Georgia, serif;
+  font-optical-sizing: none;
   font-style: italic;
   font-weight: 400;
   font-size: clamp(3cqh, calc(var(--px) * 0.66), 4.4cqh);
