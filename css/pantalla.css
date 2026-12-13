@@ -1,0 +1,82 @@
+/* La TV del salón (estilo "libreto"): negro puro, Literata alineada a la izquierda,
+   cita en cursiva abajo a la derecha. .lienzo y .diapo también se usan en la ventana
+   de control (medidor y espejo), por eso todo lo que toca html/body va bajo .salon. */
+
+:root:has(body.salon) { background: #000; }
+body.salon {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  color: #F4F4F0;
+  user-select: none;
+}
+body.salon.quieto { cursor: none; }
+body.salon > .lienzo { width: 100vw; height: 100vh; }
+
+.lienzo {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  color: #F4F4F0;
+}
+
+.diapo {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 6cqh 8.85cqw 5cqh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: var(--px);
+}
+
+/* Los márgenes auto centran el bloque texto + cita; si no cabe, se pega arriba
+   (nunca se corta por encima) y el medidor lo detecta. */
+.texto {
+  margin: auto 0 0;
+  font-family: 'Literata', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  text-align: left;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.texto sup {
+  font-size: 0.5em;
+  color: #8E8E88;
+  vertical-align: 0.7em;
+  line-height: 0;
+  margin-right: 0.18em;
+}
+
+.cita {
+  flex: none;
+  align-self: flex-end;
+  margin: calc(var(--px) * 0.8) 0 auto;
+  max-width: 100%;
+  font-family: 'Literata', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3cqh, calc(var(--px) * 0.66), 4.4cqh);
+  color: #BDBDB6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ayuda para poner la ventana en la TV; desaparece en pantalla completa o al mostrar un texto. */
+.aviso {
+  position: fixed;
+  inset: auto 0 6vh;
+  margin: 0;
+  font: 400 clamp(16px, 2.2vh, 28px)/1.4 'Atkinson Hyperlegible', sans-serif;
+  color: #BDBDB6;
+  text-align: center;
+}
+.lienzo:not(:empty) + .aviso,
+:root:fullscreen .aviso { display: none; }
+@media (display-mode: fullscreen) { .aviso { display: none; } }
