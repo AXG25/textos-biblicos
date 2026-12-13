@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: HTML, CSS y JavaScript sin framework ni paso de compilación, como PWA instalable (manifest + service worker). Es una herramienta pequeña que debe funcionar sin internet en el PC del salón; sin dependencias es más fácil de mantener y de alojar en el VPS del usuario (EasyPanel).
+delegated: HTML, CSS y JavaScript sin framework ni paso de compilación, como PWA instalable (manifest + service worker). Es una herramienta pequeña que debe funcionar sin internet en el PC del salón; sin dependencias es más fácil de mantener. Se publica con GitHub Pages (decisión del usuario).
 
 ## Users
 

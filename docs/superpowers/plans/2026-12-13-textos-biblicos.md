@@ -4,7 +4,7 @@
 
 **Goal:** PWA instalable en PC con la que el hermano de A/V prepara listas de textos bíblicos y los pasa a la pantalla del salón, en blanco sobre negro, leyendo la Biblia del EPUB que cada PC importa.
 
-**Architecture:** Página estática sin compilación: módulos ES en el navegador. La ventana de control (`index.html`) es el cerebro: importa el EPUB, guarda Biblia y listas en IndexedDB, interpreta citas, pagina el texto con las medidas de la pantalla del salón y envía cada página por `BroadcastChannel` a la ventana del salón (`pantalla.html`), que solo pinta. Un servidor Node sin dependencias (`servidor.mjs`) sirve los archivos en el VPS y en las pruebas.
+**Architecture:** Página estática sin compilación: módulos ES en el navegador. La ventana de control (`index.html`) es el cerebro: importa el EPUB, guarda Biblia y listas en IndexedDB, interpreta citas, pagina el texto con las medidas de la pantalla del salón y envía cada página por `BroadcastChannel` a la ventana del salón (`pantalla.html`), que solo pinta. En producción la publica GitHub Pages (`https://axg25.github.io/textos-biblicos/`, rama `gh-pages` con solo los archivos de la app); en las pruebas la sirve un servidor Node sin dependencias (`tests/ayudas/servidor.mjs`).
 
 **Tech Stack:** HTML, CSS, JavaScript (ES2022, módulos), IndexedDB, BroadcastChannel, Service Worker, `DecompressionStream('deflate-raw')`; Node 22 (`node --test`) para pruebas de lógica; Playwright (ya instalado en la máquina, `require('playwright')`) para pruebas en navegador.
 
@@ -153,10 +153,10 @@ Reglas:
 ### Task 5: Ventana del salón y servidor
 
 **Files:**
-- Create: `servidor.mjs` — `node servidor.mjs [puerto=3000]`; sirve la carpeta del proyecto con tipos MIME correctos (`.html .js .css .woff2 .png .webmanifest .json`), `Cache-Control: no-cache` para `sw.js`, `index.html` y `pantalla.html`, y `404` fuera de la carpeta (bloquear `..`). Solo sirve las carpetas y archivos de la app (`index.html pantalla.html sw.js manifest.webmanifest js/ css/ fonts/ icons/`), nunca `tests/`, `docs/` ni `herramientas/`.
+- Create: `tests/ayudas/servidor.mjs` — `servir(raiz, puerto = 0): Promise<{ url: string, cerrar(): Promise<void> }>`; sirve la carpeta con tipos MIME correctos (`.html .js .css .woff2 .png .webmanifest .json`), `Cache-Control: no-cache` y `404` fuera de la carpeta (bloquear `..`). Las rutas de la app son relativas (`./js/app.js`), porque en GitHub Pages vive bajo `/textos-biblicos/`.
 - Create: `pantalla.html`, `js/pantalla.js`, `css/pantalla.css`, `js/canal.js`
 - Create: `fonts/` (Alegreya 400/500, Alegreya Sans 400/500/700, subconjuntos latin y latin-ext, más `fonts/OFL.txt`), `css/fuentes.css`
-- Test: `tests/navegador/ayuda.js` (arranca `servidor.mjs` en un puerto libre y Chromium de Playwright), `tests/navegador/pantalla.test.js`
+- Test: `tests/navegador/ayuda.js` (arranca `servir()` en un puerto libre y Chromium de Playwright), `tests/navegador/pantalla.test.js`
 
 **Interfaces:**
 - Produces (`js/canal.js`): `const CANAL = 'textos-biblicos'`; mensajes:
@@ -170,11 +170,10 @@ Reglas:
   - `negro deja la pantalla vacía`.
   - `saluda con su tamaño` (`hola` con `ancho: 1920, alto: 1080`).
   - `reenvía las teclas` (→ produce `{tipo:'tecla', tecla:'siguiente'}`).
-  - `el servidor no sirve tests ni docs` (GET `/tests/…` y `/docs/…` → 404).
 - [ ] **Step 2:** `node --test tests/navegador/` → FAIL.
 - [ ] **Step 3:** Implementar servidor, canal, ventana del salón y fuentes.
 - [ ] **Step 4:** `node --test tests/navegador/` → PASS.
-- [ ] **Step 5:** Commit `Ventana del salón y servidor estático`.
+- [ ] **Step 5:** Commit `Ventana del salón`.
 
 ### Task 6: Ventana de control — importar la Biblia y armar listas
 
@@ -250,7 +249,7 @@ Comportamiento:
 - Create: `manifest.webmanifest` (`name: "Textos bíblicos"`, `short_name: "Textos"`, `lang: "es"`, `start_url: "./"`, `display: "standalone"`, `background_color` y `theme_color: "#0A0D12"`, íconos 192/512 y maskable 512)
 - Create: `icons/icon-192.png`, `icons/icon-512.png`, `icons/maskable-512.png` (generados con Playwright desde `herramientas/icono.html`: una "T" en Alegreya oro `#D9B25F` sobre `#0A0D12`; sin logotipos de jw.org)
 - Create: `sw.js` — precarga la lista fija de archivos de la app con un nombre de caché versionado (`textos-v1`); responde primero desde la caché; al activar borra cachés viejas.
-- Modify: `index.html`, `pantalla.html` (enlazar manifest, registrar el service worker), `servidor.mjs` si hace falta
+- Modify: `index.html`, `pantalla.html` (enlazar manifest, registrar el service worker)
 - Test: `tests/navegador/pwa.test.js`
 
 - [ ] **Step 1: Write the failing test** `tests/navegador/pwa.test.js`:
@@ -262,21 +261,21 @@ Comportamiento:
 - [ ] **Step 4:** `npm test && node --test tests/navegador/` → PASS.
 - [ ] **Step 5:** Commit `PWA instalable y sin internet`.
 
-### Task 9: Publicar en el VPS
+### Task 9: Publicar en GitHub Pages
 
 **Files:**
-- Create: `desplegar.mjs` — `node desplegar.mjs` (en la nube de Claude: `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt EASYPANEL_TOKEN=proxy-injected node desplegar.mjs`). Hace: `npm test`; empaqueta en `.tar.gz` **solo** los archivos que sirve `servidor.mjs` más `servidor.mjs` (con `tar` del sistema); base64; en EasyPanel (proyecto `n8n`), crea si falta el servicio `biblia`, `services.app.updateSourceImage` `node:22-alpine`, `services.app.updateDeploy` con `sh -c 'rm -rf /srv/app && mkdir -p /srv/app && base64 -d /app/biblia.b64 | tar -xzf - -C /srv/app && exec node /srv/app/servidor.mjs 3000'`, monta el archivo (`mounts.createMount` / `updateMount`, `type: 'file'`, `mountPath: '/app/biblia.b64'`), crea el dominio `biblia.axg25.com` → puerto 3000 con HTTPS si falta, y `services.app.deployService`. Mismo patrón que `landing/helpi/scripts/desplegar.ts` (tRPC, respuesta en `json`, nunca imprimir claves). Falla si el paquete pasa de 900 KB en base64.
-- Create: `README.md` (para el usuario, en español sencillo): qué es, cómo instalarla en el PC del salón, cómo descargar el EPUB, cómo usarla en la reunión con JW Library y Zoom, atajos de teclado, aviso de que la app no contiene la Biblia y por qué, y "Historial de cambios".
+- Create: `herramientas/publicar.sh` — corre `npm test` y las pruebas de navegador; arma en una carpeta temporal **solo** `index.html pantalla.html sw.js manifest.webmanifest js/ css/ fonts/ icons/` más un `.nojekyll`; crea con `git commit-tree` un commit sobre la rama `gh-pages` (sin tocar la rama de trabajo) y la sube con `git push origin gh-pages`. Falla si algún archivo de la precarga de `sw.js` no está en el paquete.
+- Create: `README.md` (para el usuario, en español sencillo): qué es, enlace a la app, cómo instalarla en el PC del salón, cómo descargar el EPUB, cómo usarla en la reunión con JW Library y Zoom, atajos de teclado, aviso de que la app no contiene la Biblia y por qué, y "Historial de cambios".
 
-- [ ] **Step 1:** DNS: registro A `biblia.axg25.com → 86.48.3.167` en IONOS (`https://api.hosting.ionos.com/dns/v1/zones`, cabecera `X-API-Key`). Si la API rechaza la clave, pedirla con `request_credential` (host `api.hosting.ionos.com`, `header_name: "X-API-Key"`) o pedir al usuario que cree el registro. Verificar: `biblia.axg25.com` resuelve a `86.48.3.167`.
-- [ ] **Step 2:** Comprobar que el paquete no contiene texto bíblico: listar el `.tar.gz` y buscar una frase del EPUB real (`Esto significa vida eterna`) → sin resultados.
-- [ ] **Step 3:** Desplegar. Verificar: `https://biblia.axg25.com/` responde 200 con `index.html`, `/sw.js` responde 200, `/tests/` responde 404.
-- [ ] **Step 4:** Prueba real en Chromium contra `https://biblia.axg25.com`: importar el EPUB real (desde el scratchpad, solo en el navegador de prueba), agregar `Sal 83:18`, abrir la ventana del salón y comprobar texto y cita. Captura para el usuario.
-- [ ] **Step 5:** Commit `Publicación en biblia.axg25.com y guía de uso`, push a la rama.
+- [ ] **Step 1:** Comprobar que el paquete no contiene texto bíblico: buscar en la rama `gh-pages` una frase del EPUB real (`Esto significa vida eterna`) → sin resultados.
+- [ ] **Step 2:** Publicar con `herramientas/publicar.sh`.
+- [ ] **Step 3:** Hacer público el repo (autorizado por el usuario): `gh api -X PATCH repos/AXG25/textos-biblicos -f visibility=public`. Activar Pages desde la rama `gh-pages` (carpeta raíz). Si el proxy no permite alguna de las dos, darle al usuario los pasos exactos en GitHub (Settings → General → Change visibility; Settings → Pages → Deploy from a branch → `gh-pages` / `/(root)`).
+- [ ] **Step 4:** Verificar: `https://axg25.github.io/textos-biblicos/` responde 200 con `index.html` y `sw.js` responde 200. Prueba real en Chromium contra esa dirección: importar el EPUB real (desde el scratchpad, solo en el navegador de prueba), agregar `Sal 83:18`, abrir la ventana del salón y comprobar texto y cita. Captura para el usuario.
+- [ ] **Step 5:** Commit `Publicación en GitHub Pages y guía de uso`, push a la rama.
 
 ### Task 10: Revisión final de diseño y documentación
 
 - [ ] **Step 1:** `"/root/.claude/plugins/cache/impeccable/impeccable/4.13.8/skills/impeccable/scripts/impeccable" detect --json --changed` y corregir lo mecánico.
 - [ ] **Step 2:** `first-viewport index.html … --capture .impeccable/review` según `new-work.md` §7 y pasar el paquete al subagente `impeccable-finish-reviewer` (capturas de control y salón, contrato, `craft-floor.md`, maqueta elegida). Aplicar su veredicto (una ronda de arreglos si dice `fix`).
 - [ ] **Step 3:** Subagente `impeccable-documenter` escribe `DESIGN.md` y `.impeccable/design.json`.
-- [ ] **Step 4:** Redesplegar si hubo cambios; commit `Revisión de diseño y DESIGN.md`; push.
+- [ ] **Step 4:** Volver a publicar si hubo cambios; commit `Revisión de diseño y DESIGN.md`; push.

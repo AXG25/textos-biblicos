@@ -112,15 +112,17 @@ Estructura del EPUB que se usa (comprobada en `nwt_S.epub` de diciembre de 2025)
 - (Los mandos de presentación inalámbricos envían Av Pág / Re Pág, así que también funcionan.)
 
 ### Dónde vive
-- Página estática publicada en el VPS del usuario (EasyPanel), en `https://biblia.axg25.com`, para
-  poder instalarla como app. El servidor solo entrega el programa.
+- Página estática publicada con **GitHub Pages** en `https://axg25.github.io/textos-biblicos/`
+  (decisión del usuario: no en su VPS). El repo pasa a ser público para eso (autorizado por el
+  usuario): no contiene texto bíblico, solo el programa.
 
 ## Lo decidido por el usuario
 - Opción 1 (EPUB cargado en cada PC).
 - Blanco sobre negro, tipografía bonita.
 - Usar las skills de diseño y de experiencia de usuario para la interfaz.
+- Estilo visual B "Texto del año" (ventana oscura con copia grande de la TV; letra Alegreya).
+- Publicar con GitHub Pages, no en el VPS; repo público.
 
 ## Lo que queda al constructor
 - Tipografía y diseño visual concreto de ambas ventanas (con la skill de diseño).
 - Formato exacto del parser de citas y alias de libros.
-- Cómo se despliega en EasyPanel y el registro DNS del subdominio.
