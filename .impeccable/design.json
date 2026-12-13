@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T22:37:09.032Z",
+  "title": "Design System: Textos bíblicos",
+  "extensions": {
+    "colorMeta": {
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#F6F7F4",
+        "purpose": "Fondo de la hoja central y de la pestaña actual.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424241",
+          "#61615F",
+          "#828380",
+          "#A4A5A3",
+          "#C9C9C7",
+          "#EEEFED"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "canonical": "#FFFFFF",
+        "purpose": "Botones, campo, tarjetas, filas activas.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "piedra": {
+        "role": "neutral",
+        "displayName": "Piedra",
+        "canonical": "#ECEEEA",
+        "purpose": "Columna derecha y hovers suaves.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#414240",
+          "#60625F",
+          "#81837F",
+          "#A4A5A3",
+          "#C8C9C7",
+          "#EEEFED"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#22262B",
+        "purpose": "Texto principal, botón principal, insignia Nuevo, foco.",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#232527",
+          "#3F4246",
+          "#5E6266",
+          "#7E8389",
+          "#A1A5AB",
+          "#C6C9CD",
+          "#ECEFF1"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta 2",
+        "canonical": "#2F343A",
+        "purpose": "Hover del botón principal.",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#232528",
+          "#3F4246",
+          "#5D6267",
+          "#7D838A",
+          "#A1A5AB",
+          "#C6C9CE",
+          "#ECEFF2"
+        ]
+      },
+      "gris": {
+        "role": "neutral",
+        "displayName": "Gris",
+        "canonical": "#5C6268",
+        "purpose": "Texto secundario.",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#232528",
+          "#3F4246",
+          "#5D6267",
+          "#7D8389",
+          "#A0A6AB",
+          "#C5CACE",
+          "#ECEFF2"
+        ]
+      },
+      "gris-2": {
+        "role": "neutral",
+        "displayName": "Gris 2",
+        "canonical": "#6A6F75",
+        "purpose": "Rótulos, resúmenes, estado Mostrado.",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#232527",
+          "#3F4246",
+          "#5E6266",
+          "#7E8389",
+          "#A1A5AB",
+          "#C6C9CD",
+          "#ECEFF2"
+        ]
+      },
+      "filete": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#DADDDF",
+        "purpose": "Líneas de tabla y separadores.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242526",
+          "#414243",
+          "#5F6163",
+          "#808384",
+          "#A3A5A7",
+          "#C7C9CA",
+          "#EDEFEF"
+        ]
+      },
+      "filete-2": {
+        "role": "neutral",
+        "displayName": "Filete 2",
+        "canonical": "#E3E5E6",
+        "purpose": "Línea entre filas.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242525",
+          "#414243",
+          "#606162",
+          "#818383",
+          "#A4A5A6",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "borde": {
+        "role": "neutral",
+        "displayName": "Borde",
+        "canonical": "#C9CCCF",
+        "purpose": "Borde de controles y marco de la TV en reposo.",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242526",
+          "#414244",
+          "#5F6164",
+          "#808385",
+          "#A3A5A8",
+          "#C7C9CB",
+          "#EDEEF0"
+        ]
+      },
+      "riel": {
+        "role": "neutral",
+        "displayName": "Riel",
+        "canonical": "#121314",
+        "purpose": "Columna izquierda oscura.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252526",
+          "#414243",
+          "#606162",
+          "#818284",
+          "#A4A5A6",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "riel-texto": {
+        "role": "neutral",
+        "displayName": "Riel texto",
+        "canonical": "#C9CACB",
+        "purpose": "Texto de las pestañas.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#414242",
+          "#606162",
+          "#818283",
+          "#A4A5A6",
+          "#C8C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "riel-gris": {
+        "role": "neutral",
+        "displayName": "Riel gris",
+        "canonical": "#8B8E91",
+        "purpose": "Texto secundario del riel.",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242526",
+          "#404244",
+          "#5F6164",
+          "#808386",
+          "#A3A5A8",
+          "#C7C9CB",
+          "#EDEFF0"
+        ]
+      },
+      "rojo-en-pantalla": {
+        "role": "primary",
+        "displayName": "Rojo en pantalla",
+        "canonical": "#D2342C",
+        "purpose": "Solo lo que ve el auditorio ahora.",
+        "tonalRamp": [
+          "#1B0302",
+          "#460E0A",
+          "#761D18",
+          "#AA2E27",
+          "#DE4339",
+          "#F77A6C",
+          "#FFAB9D",
+          "#FFDAD0"
+        ]
+      },
+      "amarillo-en-espera": {
+        "role": "primary",
+        "displayName": "Amarillo en espera",
+        "canonical": "#FFD60A",
+        "purpose": "Solo lo que sale al pulsar Mostrar siguiente.",
+        "tonalRamp": [
+          "#110A00",
+          "#312300",
+          "#553F00",
+          "#7C5D00",
+          "#A57D00",
+          "#C2A315",
+          "#E0C973",
+          "#FEEFB5"
+        ]
+      },
+      "amarillo-texto": {
+        "role": "primary",
+        "displayName": "Amarillo texto",
+        "canonical": "#7A6000",
+        "purpose": "Texto del estado En espera sobre claro.",
+        "tonalRamp": [
+          "#0F0B01",
+          "#2D2408",
+          "#4F4013",
+          "#745F21",
+          "#9A7F31",
+          "#B9A368",
+          "#D9C89B",
+          "#F9EECF"
+        ]
+      },
+      "error-ladrillo": {
+        "role": "secondary",
+        "displayName": "Error ladrillo",
+        "canonical": "#B3261E",
+        "purpose": "Errores de cita y botón de peligro.",
+        "tonalRamp": [
+          "#1A0302",
+          "#44110D",
+          "#72231C",
+          "#A4362C",
+          "#D74D40",
+          "#F17F71",
+          "#FFAEA1",
+          "#FFDDD2"
+        ]
+      },
+      "verde-conectada": {
+        "role": "secondary",
+        "displayName": "Verde conectada",
+        "canonical": "#2E9E4F",
+        "purpose": "Punto: ventana del salón abierta.",
+        "tonalRamp": [
+          "#010F03",
+          "#052E11",
+          "#0F4F23",
+          "#1B7436",
+          "#2B9A4C",
+          "#6ABA7A",
+          "#9FDAA8",
+          "#D2FBD8"
+        ]
+      },
+      "tv-negro": {
+        "role": "neutral",
+        "displayName": "Negro TV",
+        "canonical": "#000000",
+        "purpose": "Fondo de la pantalla del salón.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "tv-texto": {
+        "role": "neutral",
+        "displayName": "Texto TV",
+        "canonical": "#F4F4F0",
+        "purpose": "Versículos en la TV.",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424240",
+          "#61615F",
+          "#82827F",
+          "#A5A5A2",
+          "#C9C9C7",
+          "#EEEEED"
+        ]
+      },
+      "tv-cita": {
+        "role": "neutral",
+        "displayName": "Cita TV",
+        "canonical": "#BDBDB6",
+        "purpose": "Cita en cursiva de la TV.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#42423F",
+          "#62625C",
+          "#83837C",
+          "#A5A5A0",
+          "#C9C9C5",
+          "#EFEFEC"
+        ]
+      },
+      "tv-versiculo": {
+        "role": "neutral",
+        "displayName": "Versículo TV",
+        "canonical": "#8E8E88",
+        "purpose": "Número de versículo en la TV.",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252523",
+          "#42423F",
+          "#61615D",
+          "#83837D",
+          "#A5A5A0",
+          "#C9C9C5",
+          "#EFEFEC"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "tv-texto": {
+        "displayName": "Texto de la TV",
+        "purpose": "Versículos en la pantalla del salón; 8.5% de la altura como máximo, 4.5% como mínimo; font-optical-sizing: none."
+      },
+      "tv-cita": {
+        "displayName": "Cita de la TV",
+        "purpose": "Cita en cursiva abajo a la derecha."
+      },
+      "titulo-bienvenida": {
+        "displayName": "Título de bienvenida",
+        "purpose": "Pantalla de bienvenida."
+      },
+      "titulo-lista": {
+        "displayName": "Título de la lista",
+        "purpose": "Nombre de la lista, editable en su sitio."
+      },
+      "cuerpo": {
+        "displayName": "Cuerpo",
+        "purpose": "Texto base de la interfaz."
+      },
+      "boton": {
+        "displayName": "Botón",
+        "purpose": "Etiquetas de botón (16px en el botón grande)."
+      },
+      "rotulo": {
+        "displayName": "Rótulo",
+        "purpose": "Nombre de panel o cabecera de columna, en mayúsculas."
+      },
+      "cita-campo": {
+        "displayName": "Cita en el campo",
+        "purpose": "Lo que se escribe en el campo de cita."
+      },
+      "cita-fila": {
+        "displayName": "Cita en la fila",
+        "purpose": "Cita en la tabla de la lista."
+      },
+      "marca-nombre": {
+        "displayName": "Nombre de la app",
+        "purpose": "Nombre en el riel, en mayúsculas."
+      },
+      "numero": {
+        "displayName": "Número de fila",
+        "purpose": "Número en círculo, cifras tabulares."
+      }
+    },
+    "listColors": [
+      "#F2C230",
+      "#4C8DF6",
+      "#3FA34D",
+      "#E8772E",
+      "#9B6BD8",
+      "#26A69A"
+    ],
+    "shadows": [
+      {
+        "name": "tv-reposo",
+        "value": "0 0 0 1px #C9CCCF",
+        "purpose": "Marco de la copia de la TV en reposo."
+      },
+      {
+        "name": "tv-en-pantalla",
+        "value": "0 0 0 4px #D2342C",
+        "purpose": "Marco de la copia cuando hay texto en pantalla."
+      },
+      {
+        "name": "foco-campo",
+        "value": "0 0 0 3px #22262B22",
+        "purpose": "Foco del campo de cita."
+      },
+      {
+        "name": "soltar-fila",
+        "value": "inset 0 3px 0 #22262B / inset 0 -3px 0 #22262B",
+        "purpose": "Línea de soltar al arrastrar una fila."
+      }
+    ],
+    "motion": [
+      {
+        "name": "cambio-control",
+        "value": ".12s ease-out",
+        "purpose": "Fondo/borde de botones y aparición de acciones de fila. Anulado con prefers-reduced-motion."
+      },
+      {
+        "name": "tv",
+        "value": "none",
+        "purpose": "El texto de la TV cambia al instante, sin fundidos."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "estrecho",
+        "value": "1180px",
+        "purpose": "Columnas 220px · 1fr · 320px."
+      }
+    ],
+    "tvSizing": {
+      "maxFractionOfHeight": 0.085,
+      "minFractionOfHeight": 0.045,
+      "citaRatio": 0.66,
+      "lineHeight": 1.42,
+      "padding": "6cqh 8.85cqw 5cqh",
+      "fontOpticalSizing": "none",
+      "source": "js/diapositiva.js, css/pantalla.css"
+    },
+    "iconProvenance": "icons/*.png generados desde herramientas/icono.html con herramientas/hacer-iconos.mjs (T en Courier Prime 700 #F6F7F4 sobre #121314, punto #D2342C)."
+  },
+  "components": [
+    {
+      "name": "Botón",
+      "kind": "button",
+      "refersTo": "boton",
+      "description": "Botón base blanco con borde; 40px de alto.",
+      "html": "<button class=\"ds-boton\">Elegir libro…</button>",
+      "css": ":host{--papel:#F6F7F4;--blanco:#FFFFFF;--piedra:#ECEEEA;--tinta:#22262B;--tinta-2:#2F343A;--gris:#5C6268;--gris-2:#6A6F75;--filete:#DADDDF;--filete-2:#E3E5E6;--borde:#C9CCCF;--rojo:#D2342C;--amarillo:#FFD60A;--amarillo-texto:#7A6000;--error:#B3261E;--ui:\"Atkinson Hyperlegible\",system-ui,sans-serif;--cita:\"Courier Prime\",\"Courier New\",monospace}.ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid var(--borde);border-radius:6px;background:var(--blanco);color:var(--tinta);font:700 14px var(--ui);cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out}.ds-boton:hover{background:#F0F1EE;border-color:#B5B9BD}.ds-boton:active{background:#E6E8E4}.ds-boton:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}.ds-boton:disabled{opacity:.45;cursor:not-allowed}.ds-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Botón tinta",
+      "kind": "button",
+      "refersTo": "boton-tinta",
+      "description": "Acción principal: Mostrar siguiente.",
+      "html": "<button class=\"ds-boton ds-tinta\">Mostrar siguiente<svg class=\"ds-ico\" viewBox=\"0 0 16 16\"><path d=\"M3 8h9.5M8.5 4l4 4-4 4\"/></svg></button>",
+      "css": ":host{--papel:#F6F7F4;--blanco:#FFFFFF;--piedra:#ECEEEA;--tinta:#22262B;--tinta-2:#2F343A;--gris:#5C6268;--gris-2:#6A6F75;--filete:#DADDDF;--filete-2:#E3E5E6;--borde:#C9CCCF;--rojo:#D2342C;--amarillo:#FFD60A;--amarillo-texto:#7A6000;--error:#B3261E;--ui:\"Atkinson Hyperlegible\",system-ui,sans-serif;--cita:\"Courier Prime\",\"Courier New\",monospace}.ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid var(--borde);border-radius:6px;background:var(--blanco);color:var(--tinta);font:700 14px var(--ui);cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out}.ds-boton:hover{background:#F0F1EE;border-color:#B5B9BD}.ds-boton:active{background:#E6E8E4}.ds-boton:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}.ds-boton:disabled{opacity:.45;cursor:not-allowed}.ds-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ds-tinta{background:var(--tinta);border-color:var(--tinta);color:#fff;min-height:48px;font-size:16px}.ds-tinta:hover{background:var(--tinta-2);border-color:var(--tinta-2)}.ds-tinta:active{background:#3A4048}"
+    },
+    {
+      "name": "Botón peligro",
+      "kind": "button",
+      "refersTo": "boton-peligro",
+      "description": "Solo en la confirmación en línea de Borrar lista.",
+      "html": "<button class=\"ds-boton ds-peligro\">Sí, borrar</button>",
+      "css": ":host{--papel:#F6F7F4;--blanco:#FFFFFF;--piedra:#ECEEEA;--tinta:#22262B;--tinta-2:#2F343A;--gris:#5C6268;--gris-2:#6A6F75;--filete:#DADDDF;--filete-2:#E3E5E6;--borde:#C9CCCF;--rojo:#D2342C;--amarillo:#FFD60A;--amarillo-texto:#7A6000;--error:#B3261E;--ui:\"Atkinson Hyperlegible\",system-ui,sans-serif;--cita:\"Courier Prime\",\"Courier New\",monospace}.ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid var(--borde);border-radius:6px;background:var(--blanco);color:var(--tinta);font:700 14px var(--ui);cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out}.ds-boton:hover{background:#F0F1EE;border-color:#B5B9BD}.ds-boton:active{background:#E6E8E4}.ds-boton:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}.ds-boton:disabled{opacity:.45;cursor:not-allowed}.ds-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ds-peligro{background:var(--error);border-color:var(--error);color:#fff}.ds-peligro:hover{background:#9C2019;border-color:#9C2019}"
+    },
+    {
+      "name": "Botón suave",
+      "kind": "button",
+      "refersTo": "boton-suave",
+      "description": "Acción secundaria sin borde.",
+      "html": "<button class=\"ds-boton ds-suave\">Cancelar</button>",
+      "css": ":host{--papel:#F6F7F4;--blanco:#FFFFFF;--piedra:#ECEEEA;--tinta:#22262B;--tinta-2:#2F343A;--gris:#5C6268;--gris-2:#6A6F75;--filete:#DADDDF;--filete-2:#E3E5E6;--borde:#C9CCCF;--rojo:#D2342C;--amarillo:#FFD60A;--amarillo-texto:#7A6000;--error:#B3261E;--ui:\"Atkinson Hyperlegible\",system-ui,sans-serif;--cita:\"Courier Prime\",\"Courier New\",monospace}.ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid var(--borde);border-radius:6px;background:var(--blanco);color:var(--tinta);font:700 14px var(--ui);cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out}.ds-boton:hover{background:#F0F1EE;border-color:#B5B9BD}.ds-boton:active{background:#E6E8E4}.ds-boton:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}.ds-boton:disabled{opacity:.45;cursor:not-allowed}.ds-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ds-suave{border-color:transparent;background:transparent;color:var(--gris);font-weight:400}.ds-suave:hover{background:var(--piedra);border-color:transparent;color:var(--tinta)}"
+    },
+    {
+      "name": "Campo de cita",
+      "kind": "input",
+      "refersTo": "campo-cita",
+      "description": "Campo mecanografiado para escribir una cita; borde ladrillo si hay error.",
+      "html": "<label class=\"ds-campo\"><input placeholder=\"Escribe una cita… ej. Ro 12:2\"><span class=\"ds-ayuda\">Enter agrega · Ctrl+Enter muestra ya</span></label>",
+      "css": ":host{--papel:#F6F7F4;--blanco:#FFFFFF;--piedra:#ECEEEA;--tinta:#22262B;--tinta-2:#2F343A;--gris:#5C6268;--gris-2:#6A6F75;--filete:#DADDDF;--filete-2:#E3E5E6;--borde:#C9CCCF;--rojo:#D2342C;--amarillo:#FFD60A;--amarillo-texto:#7A6000;--error:#B3261E;--ui:\"Atkinson Hyperlegible\",system-ui,sans-serif;--cita:\"Courier Prime\",\"Courier New\",monospace}.ds-campo{display:flex;align-items:center;gap:12px;border:2px solid var(--tinta);border-radius:8px;background:var(--blanco);padding:0 14px}.ds-campo:focus-within{box-shadow:0 0 0 3px #22262B22}.ds-campo input{flex:1;min-width:0;padding:10px 0;border:0;background:transparent;outline:none;font:700 18px var(--cita);color:var(--tinta);caret-color:var(--rojo)}.ds-campo input::placeholder{color:#80858B;font:400 16px var(--ui)}.ds-ayuda{font:13px var(--ui);color:var(--gris-2);white-space:nowrap}"
+    },
+    {
+      "name": "Filas de la lista",
+      "kind": "custom",
+      "refersTo": "fila",
+      "description": "Estados en su sitio: en pantalla, en espera con insignia Nuevo, mostrado.",
+      "html": "<div class=\"ds-fila\" data-estado=\"en-pantalla\"><span class=\"ds-num\">1</span><span class=\"ds-nombre\">Cita 1:1</span><span class=\"ds-inicio\">Texto de prueba</span><span class=\"ds-estado\">En pantalla</span></div><div class=\"ds-fila\" data-estado=\"en-espera\"><span class=\"ds-num\">2</span><span class=\"ds-nombre\">Cita 2:2 <span class=\"ds-nuevo\">Nuevo</span></span><span class=\"ds-inicio\">Texto de prueba</span><span class=\"ds-estado\">En espera</span></div><div class=\"ds-fila ds-mostrado\"><span class=\"ds-num\">3</span><span class=\"ds-nombre\">Cita 3:3</span><span class=\"ds-inicio\">Texto de prueba</span><span class=\"ds-estado\">Mostrado</span></div>",
+      "css": ":host{--papel:#F6F7F4;--blanco:#FFFFFF;--piedra:#ECEEEA;--tinta:#22262B;--tinta-2:#2F343A;--gris:#5C6268;--gris-2:#6A6F75;--filete:#DADDDF;--filete-2:#E3E5E6;--borde:#C9CCCF;--rojo:#D2342C;--amarillo:#FFD60A;--amarillo-texto:#7A6000;--error:#B3261E;--ui:\"Atkinson Hyperlegible\",system-ui,sans-serif;--cita:\"Courier Prime\",\"Courier New\",monospace}.ds-fila{position:relative;display:grid;grid-template-columns:32px minmax(130px,200px) minmax(0,1fr) 150px;align-items:center;gap:0 12px;min-height:60px;padding:12px 14px;margin-left:10px;border-bottom:1px solid var(--filete-2);font:15px/1.4 var(--ui);color:var(--tinta)}.ds-fila:hover{background:#FBFBF9}.ds-num{display:grid;place-items:center;width:32px;height:32px;border:1.5px solid #9AA0A6;border-radius:50%;font:700 14px var(--cita);color:#4B5056}.ds-nombre{font:700 17px var(--cita);display:flex;gap:8px;align-items:center}.ds-inicio{color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-estado{text-align:right;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris-2)}.ds-fila[data-estado]::before{content:\"\";position:absolute;left:-10px;top:6px;bottom:6px;width:8px;border-radius:2px}.ds-fila[data-estado=\"en-pantalla\"]{background:var(--blanco)}.ds-fila[data-estado=\"en-pantalla\"]::before{background:var(--rojo)}.ds-fila[data-estado=\"en-pantalla\"] .ds-num{background:var(--rojo);border-color:var(--rojo);color:#fff}.ds-fila[data-estado=\"en-pantalla\"] .ds-estado{color:var(--rojo)}.ds-fila[data-estado=\"en-espera\"]{background:linear-gradient(90deg,#FFE45C55,#FFE45C10 60%,transparent)}.ds-fila[data-estado=\"en-espera\"]::before{background:var(--amarillo)}.ds-fila[data-estado=\"en-espera\"] .ds-num{background:var(--amarillo);border-color:#E2B900;color:var(--tinta)}.ds-fila[data-estado=\"en-espera\"] .ds-estado{color:var(--amarillo-texto)}.ds-fila.ds-mostrado>*{opacity:.55}.ds-fila.ds-mostrado>.ds-estado{opacity:1}.ds-nuevo{padding:2px 6px;border-radius:3px;background:var(--tinta);color:#fff;font:700 10px var(--ui);letter-spacing:.1em;text-transform:uppercase}"
+    },
+    {
+      "name": "Copia de la TV",
+      "kind": "custom",
+      "refersTo": "tv-espejo",
+      "description": "Copia 16:9 de la pantalla del salón; marco rojo de 4px cuando hay texto en pantalla.",
+      "html": "<div class=\"ds-tv\"><p class=\"ds-texto\"><sup>1</sup>Texto de prueba para la pantalla del salón.</p><p class=\"ds-cita\">Cita 1:1</p></div>",
+      "css": ".ds-tv{aspect-ratio:16/9;width:360px;border-radius:4px;background:#000;color:#F4F4F0;box-shadow:0 0 0 4px #D2342C;display:flex;flex-direction:column;justify-content:center;padding:6% 8.85% 5%;box-sizing:border-box;font-family:Literata,Georgia,serif;font-optical-sizing:none}.ds-texto{margin:0;font-size:22px;line-height:1.42;letter-spacing:-.005em;text-align:left}.ds-texto sup{font-size:.5em;color:#8E8E88;vertical-align:.7em;line-height:0;margin-right:.18em}.ds-cita{margin:.8em 0 0;align-self:flex-end;font-style:italic;font-size:14.5px;color:#BDBDB6}"
+    },
+    {
+      "name": "Tarjeta En espera",
+      "kind": "card",
+      "refersTo": "tarjeta-en-espera",
+      "description": "Lo que sale al pulsar Mostrar siguiente.",
+      "html": "<div class=\"ds-espera\"><b>Cita 2:2 · 1/3</b><p>Texto de prueba</p></div>",
+      "css": ":host{--papel:#F6F7F4;--blanco:#FFFFFF;--piedra:#ECEEEA;--tinta:#22262B;--tinta-2:#2F343A;--gris:#5C6268;--gris-2:#6A6F75;--filete:#DADDDF;--filete-2:#E3E5E6;--borde:#C9CCCF;--rojo:#D2342C;--amarillo:#FFD60A;--amarillo-texto:#7A6000;--error:#B3261E;--ui:\"Atkinson Hyperlegible\",system-ui,sans-serif;--cita:\"Courier Prime\",\"Courier New\",monospace}.ds-espera{padding:12px 14px;border:1px solid var(--filete);border-left:8px solid var(--amarillo);border-radius:4px;background:var(--blanco);font-family:var(--ui);color:var(--tinta)}.ds-espera b{font:700 16px var(--cita)}.ds-espera p{margin:3px 0 0;color:var(--gris);font-size:13px}"
+    },
+    {
+      "name": "Pestaña del riel",
+      "kind": "nav",
+      "refersTo": "pestana",
+      "description": "Lista como separador de carpeta con su color.",
+      "html": "<div class=\"ds-riel\"><button class=\"ds-pestana\" style=\"--color:#F2C230\" aria-current=\"page\">Discurso público<small>5 textos</small></button><button class=\"ds-pestana\" style=\"--color:#4C8DF6\">Reunión de entre semana<small>3 textos</small></button></div>",
+      "css": ":host{--papel:#F6F7F4;--blanco:#FFFFFF;--piedra:#ECEEEA;--tinta:#22262B;--tinta-2:#2F343A;--gris:#5C6268;--gris-2:#6A6F75;--filete:#DADDDF;--filete-2:#E3E5E6;--borde:#C9CCCF;--rojo:#D2342C;--amarillo:#FFD60A;--amarillo-texto:#7A6000;--error:#B3261E;--ui:\"Atkinson Hyperlegible\",system-ui,sans-serif;--cita:\"Courier Prime\",\"Courier New\",monospace}.ds-riel{background:#121314;padding:8px 0;width:264px}.ds-pestana{position:relative;display:block;width:100%;padding:11px 22px 11px 30px;border:0;background:transparent;text-align:left;color:#C9CACB;font:14px var(--ui);cursor:pointer}.ds-pestana::before{content:\"\";position:absolute;left:0;top:8px;bottom:8px;width:8px;border-radius:0 3px 3px 0;background:var(--color)}.ds-pestana small{display:block;color:#8B8E91;font-size:12px;font-weight:400}.ds-pestana:hover{background:#1C1E20}.ds-pestana:focus-visible{outline:2px solid #F6F7F4;outline-offset:2px}.ds-pestana[aria-current=\"page\"]{background:var(--papel);color:var(--tinta);font-weight:700}.ds-pestana[aria-current=\"page\"] small{color:var(--gris-2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El libreto del apuntador",
+    "overview": "La ventana de control se lee como el guion numerado de un apuntador de teatro: la lista de textos va de arriba abajo, numerada y mecanografiada, y a la derecha están la TV del salón y el mando. El hermano de A/V sabe siempre en qué punto va (rojo: lo que ve el auditorio; amarillo: lo que sale al pulsar) sin buscar nada. Papel claro en el centro, un riel oscuro con pestañas de color como los separadores de una carpeta, y una columna gris piedra para la pantalla y los botones.\n\nLa pantalla del salón es otro mundo y es sagrada: negro puro, el texto en Literata blanca alineada a la izquierda y la cita en cursiva abajo a la derecha. Nada más sale nunca en ella. Se rechaza expresamente el programa de proyección gris de tres paneles con miniaturas, y cualquier parecido con el estilo gráfico de jw.org.\n\nEsta versión se eligió entre tres maquetas hechas a mano (estilo A, \"Libreto\"); el sistema describe lo que se construyó, no la maqueta.",
+    "keyCharacteristics": [
+      "Filas que nunca se mueven al cambiar de estado: el estado se pinta en su sitio.",
+      "Dos colores de estado con un solo significado cada uno: rojo = en pantalla, amarillo = en espera.",
+      "Citas en máquina de escribir (Courier Prime), interfaz en Atkinson Hyperlegible, la Biblia en Literata.",
+      "Plano: sin sombras de profundidad; filetes grises finos y anillos de color como marco.",
+      "Casi sin movimiento: el cambio de texto en la TV es instantáneo."
+    ],
+    "rules": [
+      {
+        "name": "The Un Color, Un Significado Rule",
+        "body": "El rojo #D2342C aparece solo para \"en pantalla\" (y el punto del icono que lo cita); el amarillo #FFD60A solo para \"en espera\"; #B3261E solo para errores. Prueba: si quitas el estado, el color desaparece de la pantalla.",
+        "section": "colors"
+      },
+      {
+        "name": "The TV Sagrada Rule",
+        "body": "La ventana del salón solo lleva negro #000000, texto #F4F4F0, versículo #8E8E88 y cita #BDBDB6. Ningún color de la interfaz entra en ella.",
+        "section": "colors"
+      },
+      {
+        "name": "The Máquina de Escribir Rule",
+        "body": "Toda cita bíblica en la ventana de control va en Courier Prime 700; el texto bíblico mismo solo aparece en Literata, en la TV y en su copia.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** reservar #D2342C para \"en pantalla\" y #FFD60A para \"en espera\", siempre juntos con su palabra (\"En pantalla\", \"En espera\").",
+      "**Do** reestilizar la fila en su sitio al cambiar de estado; nunca reordenar.",
+      "**Do** escribir toda cita en Courier Prime 700 y la interfaz en Atkinson Hyperlegible.",
+      "**Do** mantener la TV en #000000 con Literata #F4F4F0 a la izquierda, `font-optical-sizing: none`, entre 8.5% y 4.5% de la altura, y paginar antes de bajar de 4.5%.",
+      "**Do** usar texto de prueba (\"Texto de prueba\") en ejemplos, capturas de documentación y medidores; nunca texto bíblico real en el repositorio.",
+      "**Do** mantener el foco visible (2px tinta) y botones de 40–48px."
+    ],
+    "donts": [
+      "**Don't** poner en la ventana del salón nada distinto del texto y su cita: ni menús, ni errores, ni cursor, ni colores de interfaz.",
+      "**Don't** centrar el texto de la TV ni usar trazos finos de titular.",
+      "**Don't** añadir sombras de profundidad, fundidos ni animaciones al cambio de texto.",
+      "**Don't** usar el rótulo en mayúsculas (11px, 0.12em) como antetítulo sobre un título; solo nombra paneles y columnas.",
+      "**Don't** extender las marcas laterales de color (8px) fuera de los tres usos elegidos por el usuario en la maqueta: pestañas del riel, fila en pantalla / en espera y tarjeta \"En espera\".",
+      "**Don't** usar el logotipo, la marca ni el estilo gráfico de jw.org."
+    ]
+  }
+}
