@@ -5,7 +5,12 @@ import { pintar } from './diapositiva.js';
 const canal = new BroadcastChannel(CANAL);
 const lienzo = document.getElementById('lienzo');
 
-const saludar = () => canal.postMessage({ tipo: 'hola', ancho: innerWidth, alto: innerHeight });
+// inicio: recién abierta o recargada (el control vuelve a mandar lo que había);
+// completa: ocupa toda la pantalla (F11 o doble clic), para dejar de mostrar la ayuda.
+const saludar = (inicio = false) => canal.postMessage({
+  tipo: 'hola', ancho: innerWidth, alto: innerHeight, inicio,
+  completa: innerWidth >= screen.width && innerHeight >= screen.height,
+});
 
 canal.onmessage = ({ data }) => {
   if (data.tipo === 'mostrar') pintar(lienzo, data.cita, data.pagina, data.px, data.total);
@@ -53,4 +58,4 @@ async function noDormir() {
 document.addEventListener('visibilitychange', noDormir);
 noDormir();
 
-saludar();
+saludar(true);

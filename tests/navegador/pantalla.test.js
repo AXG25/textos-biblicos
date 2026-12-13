@@ -20,8 +20,8 @@ const esperarMensaje = (tipo) => control.waitForFunction((t) => window.recibidos
 test('saluda con su tamaño', async () => {
   await control.evaluate(() => { window.recibidos = []; });
   await enviar({ tipo: 'hola?' });
-  const hola = await esperarMensaje('hola');
-  assert.deepEqual(hola, { tipo: 'hola', ancho: 1920, alto: 1080 });
+  const { ancho, alto, inicio } = await esperarMensaje('hola');
+  assert.deepEqual({ ancho, alto, inicio }, { ancho: 1920, alto: 1080, inicio: false });
 });
 
 test('pinta lo que manda el control', async () => {

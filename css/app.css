@@ -323,6 +323,7 @@ body.soltando .bienvenida-hoja { outline: 2px dashed var(--tinta); outline-offse
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   padding: 16px; text-align: center; color: #D7D7D2; font-size: 14px;
+  background: rgb(0 0 0 / .82);   /* deja ver debajo lo que saldrá al abrirla */
 }
 .tv:not([data-estado="cerrada"]) .tv-cerrada { display: none; }
 .tv-ayuda { font-size: 13px; color: var(--gris); line-height: 1.45; }

@@ -4,24 +4,19 @@ import { leerBiblia, MENSAJE_ARCHIVO_MALO } from './epub.js';
 import { leerCita, nombreCita, versiculosDe } from './citas.js';
 import * as almacen from './almacen.js';
 import { agregar, mover, quitar, duplicar } from './lista.js';
+import { crearMedidor, pintar as pintarDiapo } from './diapositiva.js';
+import { crearEnVivo } from './envivo.js';
+import { CANAL } from './canal.js';
 
 const $ = (id) => document.getElementById(id);
 const COLORES = ['#F2C230', '#4C8DF6', '#3FA34D', '#E8772E', '#9B6BD8', '#26A69A'];
 const ESTADOS = { 'en-pantalla': 'En pantalla', 'en-espera': 'En espera', 'en-vivo': 'En vivo', mostrado: 'Mostrado' };
 const PISTA = 'Escribe el capítulo y el versículo, por ejemplo: Jn 3:16';
 
-export const app = {
-  biblia: null,
-  listas: [],
-  abiertaId: null,
-  // La tarea en vivo (envivo.js) los reemplaza: estado de cada fila en la TV,
-  // cuántas pantallas ocupa, y qué hacer con un texto agregado con Ctrl+Enter.
-  estadoEnVivo: () => null,
-  pantallasDe: () => 1,
-  alAgregarEnVivo: () => {},
-  alMostrarItem: () => {},
-  alCambiarLista: () => {},
-};
+export const app = { biblia: null, listas: [], abiertaId: null };
+
+// La pantalla del salón (envivo.js). Se crea al arrancar, con las fuentes ya cargadas para medir bien.
+let enVivo = null;
 
 /* ---------- utilidades ---------- */
 
@@ -47,7 +42,6 @@ export function inicioDe(cita) {
 export async function guardar(lista) {
   app.listas = app.listas.map((l) => (l.id === lista.id ? lista : l));
   pintar();
-  app.alCambiarLista(lista);
   await almacen.guardarLista(lista);
 }
 
@@ -60,7 +54,7 @@ export function pintar() {
   $('hoja').hidden = vista !== 'listas';
   $('mando').hidden = vista !== 'listas';
   pintarRiel();
-  if (vista === 'listas') pintarHoja();
+  if (vista === 'listas') { pintarHoja(); pintarMando(); }
 }
 
 function pintarRiel() {
@@ -93,22 +87,31 @@ function pintarHoja() {
   if (foco) $('textos').querySelector(`[data-id="${foco}"]`)?.focus();
 }
 
-/** Estado visible de una fila: lo que diga la TV y, si no, sus marcas guardadas. */
+/** Estado visible de una fila: lo que hay en la TV y, si no, sus marcas guardadas. */
 export function estadoDe(item) {
-  return app.estadoEnVivo(item) ?? (item.enVivo ? 'en-vivo' : item.mostrado ? 'mostrado' : '');
+  const e = enVivo?.estado();
+  if (e && item.id === e.itemId && !e.negro) return 'en-pantalla';
+  if (e && item.id === e.proximo?.itemId && item.id !== e.itemId) return 'en-espera';
+  return item.mostrado ? 'mostrado' : item.enVivo ? 'en-vivo' : '';
+}
+
+/** Lo que dice la columna Estado: "En pantalla · 2/5", "3 pantallas", "Mostrado"… */
+function celdaEstado(item, estado) {
+  const pantallas = enVivo?.pantallas(item) ?? 1;
+  let etiqueta = ESTADOS[estado] ?? (pantallas > 1 ? `${pantallas} pantallas` : '');
+  if (estado === 'en-pantalla' && pantallas > 1) etiqueta += ` · ${enVivo.estado().pagina + 1}/${pantallas}`;
+  return `${estado === 'mostrado' ? icono('hecho') : ''}${etiqueta}`;
 }
 
 function pintarFila(item, i) {
   const estado = estadoDe(item);
-  const pantallas = app.pantallasDe(item);
-  const etiqueta = ESTADOS[estado] ?? (pantallas > 1 ? `${pantallas} pantallas` : '');
   return `
     <li class="fila tarjeta" tabindex="0" draggable="true" data-id="${item.id}" data-estado="${estado}">
       <span class="asa" title="Arrastra para mover">${icono('asa')}</span>
       <span class="numero">${i + 1}</span>
       <span class="celda-cita"><span class="nombre">${html(nombreDe(item.cita))}</span>${item.enVivo ? '<span class="nuevo">Nuevo</span>' : ''}</span>
       <span class="inicio">${html(inicioDe(item.cita))}</span>
-      <span class="estado">${estado === 'mostrado' ? icono('hecho') : ''}${etiqueta}</span>
+      <span class="estado">${celdaEstado(item, estado)}</span>
       <span class="acciones">
         <button type="button" class="boton-icono" data-accion="duplicar" aria-label="Duplicar" title="Duplicar">${icono('copiar')}</button>
         <button type="button" class="boton-icono" data-accion="quitar" aria-label="Quitar" title="Quitar">${icono('quitar')}</button>
@@ -127,7 +130,6 @@ function abrir(id) {
   localStorage.setItem('lista-abierta', id);
   cerrarElegir();
   pintar();
-  app.alCambiarLista(listaAbierta());
 }
 
 async function nuevaLista({ enfocar = true } = {}) {
@@ -201,7 +203,7 @@ filas.addEventListener('click', (e) => {
   const lista = listaAbierta();
   if (accion === 'duplicar') cambiar(duplicar(lista, fila.dataset.id), fila.dataset.id);
   else if (accion === 'quitar') quitarFila(fila);
-  else if (!e.target.closest('.asa')) app.alMostrarItem(fila.dataset.id);
+  else if (!e.target.closest('.asa')) enVivo?.mostrar(fila.dataset.id);
 });
 
 function quitarFila(fila) {
@@ -224,7 +226,7 @@ filas.addEventListener('keydown', (e) => {
     quitarFila(fila);
   } else if (e.key === 'Enter') {
     e.preventDefault();
-    app.alMostrarItem(id);
+    enVivo?.mostrar(id);
   }
 });
 
@@ -291,17 +293,18 @@ function previsualizar() {
   esperaError = setTimeout(() => mostrarError(r.error), 600);
 }
 
-async function agregarDesdeCampo(enVivo) {
+/** Agrega la cita escrita; con yaMismo (Ctrl+Enter) la marca "en vivo" y la muestra en la TV. */
+async function agregarDesdeCampo(yaMismo) {
   clearTimeout(esperaError);
   const r = leerCita(campo.value, app.biblia);
   if (!r.ok) { mostrarError(r.error); return; }
-  const lista = agregar(listaAbierta(), r.cita, { enVivo });
+  const lista = agregar(listaAbierta(), r.cita, { enVivo: yaMismo });
   campo.value = '';
   aviso('pista', `Agregado: ${html(nombreDe(r.cita))}`);
   const item = lista.textos.at(-1);
   await guardar(lista);
   filas.querySelector(`[data-id="${item.id}"]`)?.scrollIntoView({ block: 'nearest' });
-  if (enVivo) app.alAgregarEnVivo(item);
+  if (yaMismo) enVivo?.mostrar(item.id);
 }
 
 campo.addEventListener('input', previsualizar);
@@ -461,11 +464,128 @@ document.addEventListener('drop', (e) => {
   importar(e.dataTransfer.files[0]);
 });
 
+/* ---------- en vivo: la pantalla del salón ---------- */
+
+let ayudaPantalla = '';   // cómo llevar la ventana a la TV; se ve tras pulsar "Abrir"
+
+function crearMando() {
+  enVivo = crearEnVivo({
+    canal: new BroadcastChannel(CANAL),
+    medir: crearMedidor,
+    textos: () => listaAbierta()?.textos ?? [],
+    contenido: (item) => ({ cita: nombreDe(item.cita), versiculos: versiculosDe(item.cita, app.biblia) }),
+    alCambiar: () => { if (app.biblia) { pintarEstados(); pintarMando(); } },
+    alMostrar: marcarMostrado,
+  });
+}
+
+/** Un texto que sale en pantalla queda "Mostrado" (y guardado) en la lista. */
+function marcarMostrado(id) {
+  const lista = listaAbierta();
+  const item = lista?.textos.find((t) => t.id === id);
+  if (item && !item.mostrado) {
+    guardar({ ...lista, textos: lista.textos.map((t) => (t.id === id ? { ...t, mostrado: true } : t)) });
+  }
+}
+
+/** Solo la columna Estado de las filas: no rehace la tabla (ni pierde el foco o un arrastre). */
+function pintarEstados() {
+  const lista = listaAbierta();
+  for (const fila of filas.children) {
+    const item = lista?.textos.find((t) => t.id === fila.dataset.id);
+    if (!item) continue;
+    const estado = estadoDe(item);
+    fila.dataset.estado = estado;
+    fila.querySelector('.estado').innerHTML = celdaEstado(item, estado);
+  }
+}
+
+function pintarMando() {
+  if (!enVivo) return;
+  const e = enVivo.estado();
+  const tv = $('tv');
+  tv.dataset.estado = !e.conectada ? 'cerrada' : e.mensaje.tipo === 'mostrar' ? 'en-pantalla' : 'negro';
+  tv.style.aspectRatio = `${e.tam.ancho} / ${e.tam.alto}`;
+  $('marca-en-pantalla').hidden = tv.dataset.estado !== 'en-pantalla';
+  pintarEspejo(e);
+  $('tv-ayuda').textContent = ayudaPantalla;
+  $('tv-ayuda').hidden = !ayudaPantalla || (e.conectada && e.completa);
+
+  const espera = $('en-espera');
+  const lista = listaAbierta();
+  const item = e.proximo && lista.textos.find((t) => t.id === e.proximo.itemId);
+  espera.classList.toggle('vacio', !item);
+  if (item) {
+    const paginas = e.proximo.total > 1 ? ` · ${e.proximo.pagina + 1}/${e.proximo.total}` : '';
+    espera.innerHTML = `<b>${html(nombreDe(item.cita))}${paginas}</b><p>${html(inicioDe(item.cita))}</p>`;
+  } else {
+    espera.innerHTML = `<p>${lista?.textos.length ? 'Ya no quedan textos en esta lista.' : 'Agrega textos a la lista.'}</p>`;
+  }
+  $('anterior').disabled = !e.hayAnterior;
+  $('siguiente').disabled = !e.proximo;
+  $('negro').setAttribute('aria-pressed', String(e.negro));
+  $('conexion').dataset.estado = e.conectada ? 'abierta' : 'cerrada';
+  $('conexion-texto').textContent = e.conectada
+    ? `Ventana del salón abierta · ${e.tam.ancho}×${e.tam.alto}`
+    : 'Ventana del salón cerrada';
+  enVivo.precalcular();
+}
+
+/** Copia de la TV: la misma diapositiva, del tamaño real, reducida para que quepa. */
+function pintarEspejo(e) {
+  const espejo = $('espejo');
+  let lienzo = espejo.firstElementChild;
+  if (!lienzo) {
+    lienzo = document.createElement('div');
+    lienzo.className = 'lienzo';
+    espejo.append(lienzo);
+  }
+  Object.assign(lienzo.style, {
+    width: `${e.tam.ancho}px`, height: `${e.tam.alto}px`,
+    transform: `scale(${espejo.clientWidth / e.tam.ancho})`,
+  });
+  if (lienzo.mensaje === e.mensaje) return;
+  lienzo.mensaje = e.mensaje;
+  const m = e.mensaje;
+  if (m.tipo === 'mostrar') pintarDiapo(lienzo, m.cita, m.pagina, m.px, m.total);
+  else lienzo.replaceChildren();
+}
+new ResizeObserver(() => pintarMando()).observe($('espejo'));
+
+$('siguiente').addEventListener('click', () => enVivo?.siguiente());
+$('anterior').addEventListener('click', () => enVivo?.anterior());
+$('negro').addEventListener('click', () => enVivo?.negro());
+$('abrir-pantalla').addEventListener('click', async () => {
+  ayudaPantalla = await enVivo.abrirPantalla();
+  pintarMando();
+});
+
+// Teclas para pasar textos. Escribiendo en un campo solo valen Enter y Ctrl+Enter (las maneja el campo).
+const TECLAS = {
+  ArrowRight: 'siguiente', ' ': 'siguiente', PageDown: 'siguiente',
+  ArrowLeft: 'anterior', PageUp: 'anterior',
+  b: 'negro', B: 'negro', '.': 'negro',
+};
+document.addEventListener('keydown', (e) => {
+  if (!enVivo || !app.biblia || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  if (e.key === '/') { e.preventDefault(); campo.focus(); return; }
+  const accion = TECLAS[e.key];
+  // La barra espaciadora sobre un botón lo pulsa, como siempre.
+  if (!accion || (e.key === ' ' && e.target.closest?.('button, a'))) return;
+  e.preventDefault();
+  if (!e.repeat) enVivo[accion]();   // dejar la tecla pulsada no se salta textos
+});
+
 /* ---------- arranque ---------- */
 
 async function iniciar() {
   try {
-    [app.biblia, app.listas] = await Promise.all([almacen.cargarBiblia(), almacen.cargarListas()]);
+    [app.biblia, app.listas] = await Promise.all([
+      almacen.cargarBiblia(), almacen.cargarListas(),
+      // La letra de la TV debe estar cargada antes de medir cuánto texto cabe.
+      document.fonts.load('1em Literata').catch(() => {}), document.fonts.load('italic 1em Literata').catch(() => {}),
+    ]);
   } catch (e) {
     pintar();
     avisoImportar(`Este navegador no deja guardar datos (${e?.message ?? e}). Abre la app en Chrome o Edge, sin modo incógnito.`);
@@ -474,6 +594,7 @@ async function iniciar() {
   const guardada = localStorage.getItem('lista-abierta');
   app.abiertaId = app.listas.some((l) => l.id === guardada) ? guardada : app.listas[0]?.id ?? null;
   if (app.biblia && !app.listas.length) await nuevaLista({ enfocar: false });
+  crearMando();
   pintar();
   if (app.biblia) campo.focus();
 }
