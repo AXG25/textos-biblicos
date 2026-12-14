@@ -1,7 +1,7 @@
 // Service worker: guarda la app en el PC para que abra sin internet.
 // Responde primero desde la caché. Al publicar, herramientas/publicar.sh cambia
 // VERSION por una huella de los archivos: así el navegador baja la versión nueva.
-const VERSION = 'textos-cdcffad88cba';
+const VERSION = 'textos-9b7961b921db';
 
 // Todo lo que necesita la app (la Biblia no: la importa cada PC y vive en IndexedDB).
 const ARCHIVOS = [

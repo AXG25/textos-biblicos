@@ -125,14 +125,14 @@ export function crearEnVivo({ canal, medir, textos, contenido, alCambiar = () =>
     /** Abre la ventana del salón, en la otra pantalla si el navegador sabe cuál es. Devuelve la ayuda a mostrar. */
     async abrirPantalla() {
       let opciones = 'popup,width=960,height=540';
-      let ayuda = 'Arrastra la ventana nueva a la TV y pulsa F11 (o haz doble clic en ella) para verla a pantalla completa.';
+      let ayuda = 'Arrastra la ventana nueva a la TV y haz clic en ella (o pulsa F11) para verla a pantalla completa.';
       try {
         if (window.screen.isExtended && 'getScreenDetails' in window) {
           const detalles = await window.getScreenDetails();   // pide permiso la primera vez
           const otra = detalles.screens.find((s) => s !== detalles.currentScreen);
           if (otra) {
-            opciones = `popup,left=${otra.availLeft},top=${otra.availTop},width=${otra.availWidth},height=${otra.availHeight}`;
-            ayuda = 'Se abrió en la otra pantalla. Haz doble clic en ella para verla a pantalla completa.';
+            opciones = `popup,left=${otra.left},top=${otra.top},width=${otra.width},height=${otra.height}`;
+            ayuda = 'Se abrió en la otra pantalla. Haz clic en ella para verla a pantalla completa (sin barra de tareas).';
           }
         }
       } catch { /* sin permiso: se abre normal y se arrastra */ }

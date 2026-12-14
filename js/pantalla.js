@@ -6,13 +6,14 @@ const canal = new BroadcastChannel(CANAL);
 const lienzo = document.getElementById('lienzo');
 
 // inicio: recién abierta o recargada (el control vuelve a mandar lo que había);
-// completa: ocupa toda la pantalla (F11 o doble clic), para dejar de mostrar la ayuda.
+// completa: ocupa toda la pantalla (clic o F11), para dejar de mostrar la ayuda.
 const saludar = (inicio = false) => canal.postMessage({
   tipo: 'hola', ancho: innerWidth, alto: innerHeight, inicio,
   completa: innerWidth >= screen.width && innerHeight >= screen.height,
 });
 
 canal.onmessage = ({ data }) => {
+  if (data.tipo === 'mostrar' || data.tipo === 'negro') document.body.classList.add('conectada');
   if (data.tipo === 'mostrar') pintar(lienzo, data.cita, data.pagina, data.px, data.total);
   else if (data.tipo === 'negro') lienzo.replaceChildren();
   else if (data.tipo === 'hola?') saludar();
@@ -36,10 +37,11 @@ addEventListener('keydown', (e) => {
   canal.postMessage({ tipo: 'tecla', tecla });
 });
 
-addEventListener('dblclick', () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen().catch(() => {});
+// Un clic pasa a pantalla completa (así tapa la barra de tareas); Esc o doble clic salen.
+addEventListener('click', () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
 });
+addEventListener('dblclick', () => { if (document.fullscreenElement) document.exitFullscreen(); });
 
 // El puntero se esconde si no se mueve, para que no se vea en la TV.
 let reposo;
