@@ -80,5 +80,6 @@ body.salon > .lienzo { width: 100vw; height: 100vh; }
   text-align: center;
 }
 .lienzo:not(:empty) + .aviso,
-:root:fullscreen .aviso { display: none; }
+:root:fullscreen .aviso,
+body.conectada .aviso { display: none; }
 @media (display-mode: fullscreen) { .aviso { display: none; } }

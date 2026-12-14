@@ -52,3 +52,9 @@ test('reenvía las teclas', async () => {
   await salon.keyboard.press('b');
   assert.deepEqual(await esperarMensaje('tecla'), { tipo: 'tecla', tecla: 'negro' });
 });
+
+test('en negro no queda ningún texto visible, ni la ayuda', async () => {
+  await enviar({ tipo: 'negro' });
+  await salon.waitForFunction(() => document.body.classList.contains('conectada'));
+  assert.equal(await salon.evaluate(() => getComputedStyle(document.querySelector('.aviso')).display), 'none');
+});

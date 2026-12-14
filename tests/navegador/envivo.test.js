@@ -159,7 +159,7 @@ test('si se cierra la ventana del salón avisa, y al reabrir muestra lo mismo', 
   // y pagina con el tamaño de esa ventana.
   assert.match(await control.textContent('#conexion-texto'), /960×540/);
   assert.equal(await control.isVisible('#tv-ayuda'), true);
-  assert.match(await control.textContent('#tv-ayuda'), /F11|doble clic/);
+  assert.match(await control.textContent('#tv-ayuda'), /F11|clic/);
   await esperarCita(/^Apocalipsis 21:3, 4$/);
   assert.equal(await salon.evaluate(() => getComputedStyle(document.querySelector('.diapo')).getPropertyValue('--px')), '46px');
 });

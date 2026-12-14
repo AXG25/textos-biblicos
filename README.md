@@ -56,7 +56,7 @@ Si eliges un archivo que no es esa Biblia, la app lo dice y no guarda nada.
 1. Pulsa **Abrir pantalla del salón**. Se abre una ventana negra.
    Si el PC tiene dos pantallas, puede que Chrome pregunte si permites que la app
    sepa dónde están: di que sí y la ventana se abrirá en la TV.
-   Si no, **arrástrala a la TV** y haz **doble clic** en ella (o pulsa **F11**)
+   Si no, **arrástrala a la TV** y haz **clic** en ella (o pulsa **F11**); así tapa la barra de tareas. **Esc** sale
    para verla a pantalla completa.
 2. Cuando el orador cite un texto, pulsa **Mostrar siguiente** (o la flecha **→**).
    A la derecha ves una copia exacta de lo que sale en la TV, y en **En espera**
