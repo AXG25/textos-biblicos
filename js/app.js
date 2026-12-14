@@ -571,7 +571,11 @@ const TECLAS = {
 };
 document.addEventListener('keydown', (e) => {
   if (!enVivo || !app.biblia || e.ctrlKey || e.altKey || e.metaKey) return;
-  if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable]')) {
+    // El mando de presentador sigue valiendo en el campo de cita: Av Pág / Re Pág siempre, y las flechas si está vacío.
+    const mando = e.target === campo && (e.key === 'PageDown' || e.key === 'PageUp' || (!campo.value && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')));
+    if (!mando) return;
+  }
   if (e.key === '/') { e.preventDefault(); campo.focus(); return; }
   const accion = TECLAS[e.key];
   // La barra espaciadora sobre un botón lo pulsa, como siempre.

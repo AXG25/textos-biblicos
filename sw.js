@@ -1,7 +1,7 @@
 // Service worker: guarda la app en el PC para que abra sin internet.
 // Responde primero desde la caché. Al publicar, herramientas/publicar.sh cambia
 // VERSION por una huella de los archivos: así el navegador baja la versión nueva.
-const VERSION = 'textos-9b7961b921db';
+const VERSION = 'textos-05739d1b3798';
 
 // Todo lo que necesita la app (la Biblia no: la importa cada PC y vive en IndexedDB).
 const ARCHIVOS = [
@@ -35,7 +35,7 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
