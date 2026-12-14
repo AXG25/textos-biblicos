@@ -77,7 +77,8 @@ export function crearEnVivo({ canal, medir, textos, contenido, alCambiar = () =>
   }
 
   function ir(destino) {
-    if (!destino) return;
+    // Con la TV cerrada no se avanza ni se marca "Mostrado": nadie lo vería. Se avisa y, al reabrirla, sale lo mismo.
+    if (!destino || !conectada) { alCambiar(); return; }
     const nuevo = destino.itemId !== actual?.itemId;
     actual = destino;
     negro = false;

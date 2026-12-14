@@ -92,6 +92,19 @@ test('Sal 119 se pagina: muchas pantallas, nada desbordado', async () => {
       return d.scrollHeight <= d.clientHeight && d.scrollWidth <= d.clientWidth;
     });
     assert.ok(cabe, `la pantalla ${i}/${total} se desborda`);
+    // Margen: la TV puede medir distinto que el control (otra escala de Windows).
+    const cabeApretada = await salon.evaluate(() => {
+      const caja = document.createElement('div');
+      caja.className = 'lienzo';
+      Object.assign(caja.style, { position: 'fixed', left: '-30000px', width: '1920px', height: `${1080 * 0.95}px` });
+      caja.innerHTML = document.querySelector('.diapo').outerHTML;
+      document.body.append(caja);
+      const d = caja.firstChild;
+      const r = d.scrollHeight <= d.clientHeight && d.scrollWidth <= d.clientWidth;
+      caja.remove();
+      return r;
+    });
+    assert.ok(cabeApretada, `la pantalla ${i}/${total} no deja margen`);
   }
   // Tras la última página llega el texto siguiente.
   await tecla('ArrowRight');
@@ -130,6 +143,22 @@ test('con el foco en el campo, → no pasa de texto', async () => {
   await control.fill('#campo-cita', '');
 });
 
+test('con el campo vacío, el mando de presentador sigue funcionando', async () => {
+  await control.bringToFront();
+  await control.fill('#campo-cita', '');
+  await control.focus('#campo-cita');
+  await control.keyboard.press('ArrowLeft');
+  await esperarCita(/^Salmo 119 · (\d+)\/\1$/);
+  await control.keyboard.press('PageDown');          // Av Pág vale aunque se esté escribiendo
+  await esperarCita(/^Apocalipsis 21:3, 4$/);
+  await control.fill('#campo-cita', 'Jn');
+  await control.keyboard.press('PageUp');
+  await esperarCita(/^Salmo 119 · (\d+)\/\1$/);
+  await control.keyboard.press('PageDown');
+  await esperarCita(/^Apocalipsis 21:3, 4$/);
+  await control.fill('#campo-cita', '');
+});
+
 test('Ctrl+Enter agrega en vivo y lo muestra ya', async () => {
   await control.fill('#campo-cita', 'Mt 5:3');
   await control.press('#campo-cita', 'Control+Enter');
@@ -143,9 +172,13 @@ test('si se cierra la ventana del salón avisa, y al reabrir muestra lo mismo', 
   await salon.close();
   await control.waitForSelector('#tv[data-estado="cerrada"]');
   assert.match(await control.textContent('#tv-cerrada'), /La pantalla del salón no está abierta/);
-  // Se puede seguir pasando textos: se verán al reabrirla.
+  // Pulsar → con la TV cerrada no se salta textos: no avanza ni los marca "Mostrado".
+  const antes = await control.$$eval('#textos .fila', (f) => f.map((x) => x.dataset.estado));
   await tecla('ArrowLeft');
-  await control.waitForFunction(() => /Apocalipsis/.test(document.querySelector('#espejo .cita')?.textContent));
+  await tecla('ArrowLeft');
+  await control.waitForTimeout(150);
+  assert.deepEqual(await control.$$eval('#textos .fila', (f) => f.map((x) => x.dataset.estado)), antes);
+  assert.match(await control.textContent('#espejo .cita'), /^Mateo 5:3$/);
   // La ventana nueva (960×540) se abre en un PC cuya pantalla es de 1920×1080.
   await entorno.contexto.addInitScript(() => {
     Object.defineProperty(screen, 'width', { get: () => 1920 });
@@ -153,14 +186,14 @@ test('si se cierra la ventana del salón avisa, y al reabrir muestra lo mismo', 
   });
   const [ventana] = await Promise.all([control.waitForEvent('popup'), control.click('#abrir-pantalla')]);
   salon = ventana;
-  await esperarCita(/^Apocalipsis 21:3, 4$/);
+  await esperarCita(/^Mateo 5:3$/);   // vuelve lo mismo que estaba
   await control.waitForSelector('#tv[data-estado="en-pantalla"]');
   // Como no ocupa toda la pantalla, el control dice cómo ponerla a pantalla completa,
   // y pagina con el tamaño de esa ventana.
   assert.match(await control.textContent('#conexion-texto'), /960×540/);
   assert.equal(await control.isVisible('#tv-ayuda'), true);
   assert.match(await control.textContent('#tv-ayuda'), /F11|clic/);
-  await esperarCita(/^Apocalipsis 21:3, 4$/);
+  await esperarCita(/^Mateo 5:3$/);
   assert.equal(await salon.evaluate(() => getComputedStyle(document.querySelector('.diapo')).getPropertyValue('--px')), '46px');
 });
 

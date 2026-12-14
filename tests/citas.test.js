@@ -81,3 +81,10 @@ test('versiculosDe salta los que no tienen texto', () => {
   assert.equal(versiculosDe(cita('Jn 3:16'), biblia)[0].texto, 'Texto de prueba Juan 3:16.');
   assert.equal(versiculosDe(cita('Sal 23'), biblia).length, 6);
 });
+
+test('un rango enorme se rechaza rápido, sin congelar la ventana', () => {
+  const inicio = Date.now();
+  const r = leerCita("Jn 3:1-100000000", biblia);
+  assert.equal(r.ok, false);
+  assert.ok(Date.now() - inicio < 200, 'tardó demasiado');
+});

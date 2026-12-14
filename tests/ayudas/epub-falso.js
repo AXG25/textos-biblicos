@@ -81,12 +81,14 @@ function capitulo(n, abrev, c, versos) {
 }
 
 /** Bytes de un EPUB falso. `sinLibro` quita un libro (para probar archivos que no sirven). */
-export function crearEpubFalso({ sinLibro } = {}) {
+export function crearEpubFalso({ sinLibro, ingles = false } = {}) {
   const archivos = { 'mimetype': 'application/epub+zip', 'META-INF/container.xml': '<container/>' };
   const enlaces = [];
-  LIBROS.forEach(([abrev, nombre], i) => {
+  LIBROS.forEach(([abrev, nombreEs], i) => {
     const n = i + 1;
     if (n === sinLibro) return;
+    // Misma Biblia de jw.org pero en inglés (nwt_E.epub): debe rechazarse.
+    const nombre = ingles ? ({ 1: 'Genesis', 65: 'Jude' }[n] ?? nombreEs) : nombreEs;
     const caps = forma(n);
     const celdas = [];
     caps.forEach((versos, j) => {

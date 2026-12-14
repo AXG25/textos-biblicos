@@ -56,6 +56,10 @@ test('rechaza un EPUB que no es la Biblia', async () => {
   assert.equal(MENSAJE_ARCHIVO_MALO, 'Este archivo no parece ser la Biblia «Traducción del Nuevo Mundo (revisión del 2019)». Descárgala de jw.org en formato EPUB.');
 });
 
+test('rechaza la Biblia de jw.org en otro idioma', async () => {
+  await assert.rejects(leerBiblia(crearEpubFalso({ ingles: true })), { message: MENSAJE_ARCHIVO_MALO });
+});
+
 test('avisa el avance mientras lee', async () => {
   const avances = [];
   await leerBiblia(crearEpubFalso(), (f) => avances.push(f));

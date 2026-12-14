@@ -56,8 +56,8 @@ Si eliges un archivo que no es esa Biblia, la app lo dice y no guarda nada.
 1. Pulsa **Abrir pantalla del salón**. Se abre una ventana negra.
    Si el PC tiene dos pantallas, puede que Chrome pregunte si permites que la app
    sepa dónde están: di que sí y la ventana se abrirá en la TV.
-   Si no, **arrástrala a la TV** y haz **clic** en ella (o pulsa **F11**); así tapa la barra de tareas. **Esc** sale
-   para verla a pantalla completa.
+   Si no, **arrástrala a la TV** y haz **clic** en ella (o pulsa **F11**): se ve a
+   pantalla completa y tapa la barra de tareas. **Esc** sale de pantalla completa.
 2. Cuando el orador cite un texto, pulsa **Mostrar siguiente** (o la flecha **→**).
    A la derecha ves una copia exacta de lo que sale en la TV, y en **En espera**
    lo que saldrá a continuación.
@@ -109,6 +109,12 @@ no pasan textos.
   Atkinson Hyperlegible y Courier Prime, con licencia OFL (`fonts/OFL.txt`).
 
 ## Historial de cambios
+
+- **2026-12-14** — La pantalla del salón tapa la barra de tareas (un clic) y en negro no muestra ningún texto.
+  Revisión final: el mando de presentador (Av Pág / Re Pág, y las flechas con el campo vacío) funciona
+  aunque el cursor esté en el campo de cita; con la TV cerrada, → no salta textos; una Biblia de jw.org en
+  otro idioma se rechaza; el texto deja margen por si la TV mide distinto; un rango de versículos enorme no
+  congela la ventana; abrir la app por segunda vez enfoca la ventana existente en vez de apagar la TV.
 
 - **2026-12-13** — Primera versión: importar la Biblia EPUB de jw.org, listas de textos,
   citas escritas o elegidas con el ratón, pantalla del salón con paginación de textos

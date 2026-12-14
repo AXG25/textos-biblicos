@@ -98,7 +98,8 @@ export function crearMedidor(ancho, alto) {
   caja.className = 'lienzo';
   caja.setAttribute('aria-hidden', 'true');
   Object.assign(caja.style, {
-    position: 'fixed', left: '-30000px', top: '0', width: `${ancho}px`, height: `${alto}px`,
+    // Un poco más chica que la TV: otra ventana, otra escala de Windows y el texto no debe cortarse.
+    position: 'fixed', left: '-30000px', top: '0', width: `${Math.round(ancho * 0.97)}px`, height: `${Math.round(alto * 0.94)}px`,
     visibility: 'hidden', pointerEvents: 'none',
   });
   document.body.append(caja);

@@ -87,5 +87,7 @@ export async function leerBiblia(bytes, alAvanzar = () => {}) {
     if (!nombre) throw malo();
     libros.push({ n, nombre, abrev: abrevs[n - 1], capitulos: cuantos });
   }
+  // La misma Biblia de jw.org en otro idioma tiene la misma estructura: se comprueba que sea la española.
+  if (libros[0].nombre !== 'Génesis' || libros[64].nombre !== 'Judas') throw malo();
   return { libros, capitulos };
 }

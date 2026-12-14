@@ -49,7 +49,7 @@ function leerVersiculos(texto) {
     const a = Number(m[1]);
     const b = m[2] === undefined ? a : Number(m[2]);
     if (a > b) return { error: `El rango ${a}-${b} está al revés.` };
-    for (let v = a; v <= b; v++) lista.push(v);
+    for (let v = a; v <= Math.min(b, a + 1000); v++) lista.push(v);   // tope: ningún capítulo pasa de 176
   }
   return { versiculos: [...new Set(lista)].sort((x, y) => x - y) };
 }

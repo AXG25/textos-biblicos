@@ -37,11 +37,10 @@ addEventListener('keydown', (e) => {
   canal.postMessage({ tipo: 'tecla', tecla });
 });
 
-// Un clic pasa a pantalla completa (así tapa la barra de tareas); Esc o doble clic salen.
+// Un clic pasa a pantalla completa (así tapa la barra de tareas); Esc sale. Sin doble clic: no compite con el clic.
 addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
 });
-addEventListener('dblclick', () => { if (document.fullscreenElement) document.exitFullscreen(); });
 
 // El puntero se esconde si no se mueve, para que no se vea en la TV.
 let reposo;

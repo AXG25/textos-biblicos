@@ -40,6 +40,7 @@ test('el manifiesto es válido', async () => {
   assert.equal(m.lang, 'es');
   assert.equal(m.start_url, './');
   assert.equal(m.display, 'standalone');
+  assert.equal(m.launch_handler.client_mode, 'focus-existing');   // un solo control: otra ventana no apaga la TV
   assert.equal(m.theme_color, '#121314');
   assert.equal(m.background_color, '#F6F7F4');
   assert.deepEqual(m.icons.map((i) => `${i.sizes} ${i.purpose ?? 'any'}`).sort(),
